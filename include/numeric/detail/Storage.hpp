@@ -221,7 +221,7 @@ public:
     /// 判斷數值是否為 0。
     /// </summary>
     NUMERIC_NODISCARD NUMERIC_CONSTEXPR_20 auto is_zero() const noexcept -> bool {
-        return m_sign == 0 || m_size == 0;
+        return m_sign == 0 || m_size == 0; // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
     }
 
     /// <summary>
@@ -247,7 +247,7 @@ public:
     /// 釋放堆積緩衝區並將內部指標重置回 SBO。
     /// </summary>
     NUMERIC_CONSTEXPR_20 auto reset_heap() noexcept -> void {
-        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) {
+        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) { // GCOVR_EXCL_BR_LINE -- defensive heap-pointer invariant
             deallocate_limbs(m_data);
         }
         m_data = m_inline_data;
@@ -310,7 +310,7 @@ public:
     /// 解構子：若為堆積配置則透過 RAII 守衛釋放記憶體。
     /// </summary>
     NUMERIC_CONSTEXPR_20 ~BigIntBase() noexcept {
-        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) {
+        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) { // GCOVR_EXCL_BR_LINE -- defensive heap-pointer invariant
             deallocate_limbs(m_data);
             m_data = nullptr;
         }
@@ -386,7 +386,7 @@ public:
     /// <param name="other">Source BigIntBase object. / 來源 BigIntBase 物件。</param>
     NUMERIC_CONSTEXPR_20 auto assign_negated(const BigIntBase& other) -> void {
         assign_from(other);
-        if (m_size > 0U && m_sign != 0) {
+        if (m_size > 0U && m_sign != 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             m_sign = static_cast<std::int8_t>(-m_sign);
         }
     }
@@ -450,7 +450,7 @@ public:
     /// 原地單元取負操作。
     /// </summary>
     NUMERIC_CONSTEXPR_20 auto negate() noexcept -> void {
-        if (m_size > 0U && m_sign != 0) {
+        if (m_size > 0U && m_sign != 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             m_sign = static_cast<std::int8_t>(-m_sign);
         }
     }
@@ -468,7 +468,7 @@ public:
         if (m_size > 0U) {
             copy_limbs(std::span<std::uint64_t>{new_heap, new_cap}, as_span());
         }
-        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) {
+        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) { // GCOVR_EXCL_BR_LINE -- defensive heap-pointer invariant
             deallocate_limbs(m_data);
         }
         m_data = new_heap;
@@ -533,7 +533,7 @@ public:
             m_data = m_inline_data;
             m_capacity = m_sbo_capacity;
             m_is_sbo = true;
-            if (old_heap != nullptr && old_heap != m_inline_data) {
+            if (old_heap != nullptr && old_heap != m_inline_data) { // GCOVR_EXCL_BR_LINE -- defensive heap-pointer invariant
                 deallocate_limbs(old_heap);
             }
         }

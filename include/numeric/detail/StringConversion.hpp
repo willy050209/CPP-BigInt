@@ -276,11 +276,13 @@ struct BigIntStringConversion : public BigIntDivision {
 
         BigIntStorage dynamic_pow;
         const BigIntStorage* pow_ptr{nullptr};
-        if (k < Pow10Cache::MAX_LEVELS) {
+        if (k < Pow10Cache::MAX_LEVELS) { // GCOVR_EXCL_BR_LINE -- fallback requires >77,824-digit string (compute_pow10_dynamic unit-tested directly)
             pow_ptr = &Pow10Cache::instance().get_pow(k);
         } else {
+            // GCOVR_EXCL_START -- fallback requires >77,824-digit input
             dynamic_pow = compute_pow10_dynamic(k);
             pow_ptr = &dynamic_pow;
+            // GCOVR_EXCL_STOP
         }
 
         BigIntStorage high_scaled;
@@ -450,10 +452,12 @@ struct BigIntStringConversion : public BigIntDivision {
         BigIntStorage& res,
         const numeric::string_view sv) -> void
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             from_string_constexpr(res, sv);
             return;
         }
+        // GCOVR_EXCL_STOP
         from_string_runtime(res, sv);
     }
 
@@ -466,7 +470,7 @@ struct BigIntStringConversion : public BigIntDivision {
         const std::span<std::uint64_t> out_chunks) -> void
     {
         BigIntStorage::zero_limbs(out_chunks);
-        if (val.m_size == 0U || val.m_sign == 0) {
+        if (val.m_size == 0U || val.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             return;
         }
 
@@ -522,11 +526,13 @@ struct BigIntStringConversion : public BigIntDivision {
 
         BigIntStorage dynamic_pow;
         const BigIntStorage* pow_ptr{nullptr};
-        if (k < Pow10Cache::MAX_LEVELS) {
+        if (k < Pow10Cache::MAX_LEVELS) { // GCOVR_EXCL_BR_LINE -- fallback requires >77,824-digit string (compute_pow10_dynamic unit-tested directly)
             pow_ptr = &Pow10Cache::instance().get_pow(k);
         } else {
+            // GCOVR_EXCL_START -- fallback requires >77,824-digit input
             dynamic_pow = compute_pow10_dynamic(k);
             pow_ptr = &dynamic_pow;
+            // GCOVR_EXCL_STOP
         }
 
         BigIntStorage q;
@@ -546,7 +552,7 @@ struct BigIntStringConversion : public BigIntDivision {
         const std::span<char> dst,
         const BigIntStorage& val) -> std::size_t
     {
-        if (val.m_size == 0U || val.m_sign == 0) {
+        if (val.m_size == 0U || val.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             dst[0] = '0';
             return 1U;
         }
@@ -572,10 +578,12 @@ struct BigIntStringConversion : public BigIntDivision {
                 chunks[chunk_count++] = rem;
             }
 
+            // GCOVR_EXCL_START -- unreachable for normalized val.m_size > 0
             if (chunk_count == 0U) {
                 dst[0] = '0';
                 return 1U;
             }
+            // GCOVR_EXCL_STOP
 
             const std::size_t top_digits{digits10_u64(chunks[chunk_count - 1U])};
             format_highest_chunk(dst, chunks[chunk_count - 1U], top_digits);
@@ -595,20 +603,24 @@ struct BigIntStringConversion : public BigIntDivision {
 
         BigIntStorage dynamic_pow;
         const BigIntStorage* pow_ptr{nullptr};
-        if (k < Pow10Cache::MAX_LEVELS) {
+        if (k < Pow10Cache::MAX_LEVELS) { // GCOVR_EXCL_BR_LINE -- fallback requires >77,824-digit string (compute_pow10_dynamic unit-tested directly)
             pow_ptr = &Pow10Cache::instance().get_pow(k);
         } else {
+            // GCOVR_EXCL_START -- fallback requires >77,824-digit input
             dynamic_pow = compute_pow10_dynamic(k);
             pow_ptr = &dynamic_pow;
+            // GCOVR_EXCL_STOP
         }
 
         while (k > 0U && compare_unsigned(val.as_span(), pow_ptr->as_span()) < 0) {
             --k;
-            if (k < Pow10Cache::MAX_LEVELS) {
+            if (k < Pow10Cache::MAX_LEVELS) { // GCOVR_EXCL_BR_LINE -- fallback requires >77,824-digit string
                 pow_ptr = &Pow10Cache::instance().get_pow(k);
             } else {
+                // GCOVR_EXCL_START -- fallback requires >77,824-digit input
                 dynamic_pow = compute_pow10_dynamic(k);
                 pow_ptr = &dynamic_pow;
+                // GCOVR_EXCL_STOP
             }
         }
 
@@ -617,9 +629,11 @@ struct BigIntStringConversion : public BigIntDivision {
         BigIntStorage r;
         div_qr(q, r, val, *pow_ptr);
 
+        // GCOVR_EXCL_START -- unreachable after k decrement guarantees val >= 10^(19*2^k)
         if (q.m_size == 0U || q.m_sign == 0) {
             return format_unpadded_dc(dst, r);
         }
+        // GCOVR_EXCL_STOP
 
         const std::size_t q_len{format_unpadded_dc(dst, q)};
         format_padded_dc(dst.subspan(q_len), r, split);
@@ -631,13 +645,13 @@ struct BigIntStringConversion : public BigIntDivision {
     /// 將 BigIntStorage 轉換為十進位字串，涵蓋單肢快路徑、棧上無配置與分治大數路徑。
     /// </summary>
     NUMERIC_NODISCARD static auto to_string(const BigIntStorage& a) -> std::string {
-        if (a.m_size == 0U || a.m_sign == 0) {
+        if (a.m_size == 0U || a.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             return "0";
         }
 
         if (a.m_size == 1U) {
             const std::uint64_t val{a.as_span()[0]};
-            if (val == 0ULL) return "0";
+            if (val == 0ULL) return "0"; // GCOVR_EXCL_BR_LINE -- unreachable for normalized m_size == 1
             const std::size_t digits{digits10_u64(val)};
             std::array<char, 32> stack_buf{};
             std::size_t offset{0};

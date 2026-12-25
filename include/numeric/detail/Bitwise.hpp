@@ -105,8 +105,8 @@ struct BigIntBitwise : public BigIntArithmetic {
                     const std::uint64_t v2{d[2]};
                     const std::uint64_t v3{d[3]};
                     if (overflow) d[4] = v3 >> (64U - bit_shift);
-                    d[3] = shld64(v3, v2, bshift);
-                    d[2] = shld64(v2, v1, bshift);
+                    d[3] = shld64(v3, v2, bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
+                    d[2] = shld64(v2, v1, bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
                     d[1] = shld64(v1, v0, bshift);
                     d[0] = v0 << bshift;
                     return;
@@ -115,7 +115,7 @@ struct BigIntBitwise : public BigIntArithmetic {
                     d[old_size] = d[old_size - 1U] >> (64U - bit_shift);
                 }
                 for (std::size_t i{old_size - 1U}; i > 0U; --i) {
-                    d[i] = shld64(d[i], d[i - 1U], bshift);
+                    d[i] = shld64(d[i], d[i - 1U], bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
                 }
                 d[0] <<= bshift;
                 return;
@@ -132,7 +132,7 @@ struct BigIntBitwise : public BigIntArithmetic {
                     d[old_size + limb_shift] = d[old_size - 1U] >> (64U - bit_shift);
                 }
                 for (std::size_t i{old_size - 1U}; i > 0U; --i) {
-                    d[i + limb_shift] = shld64(d[i], d[i - 1U], bshift);
+                    d[i + limb_shift] = shld64(d[i], d[i - 1U], bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
                 }
                 d[limb_shift] = d[0] << bshift;
                 BigIntStorage::zero_limbs(d.subspan(0U, limb_shift));
@@ -242,8 +242,8 @@ struct BigIntBitwise : public BigIntArithmetic {
                     const std::uint64_t v1{d[1]};
                     const std::uint64_t v2{d[2]};
                     const std::uint64_t v3{d[3]};
-                    d[0] = shrd64(v1, v0, bshift);
-                    d[1] = shrd64(v2, v1, bshift);
+                    d[0] = shrd64(v1, v0, bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
+                    d[1] = shrd64(v2, v1, bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
                     d[2] = shrd64(v3, v2, bshift);
                     const std::uint64_t top{v3 >> bshift};
                     d[3] = top;
@@ -264,7 +264,7 @@ struct BigIntBitwise : public BigIntArithmetic {
                 }
             } else {
                 for (std::size_t i{0}; i + 1U < new_size; ++i) {
-                    d[i] = shrd64(d[i + limb_shift + 1U], d[i + limb_shift], bshift);
+                    d[i] = shrd64(d[i + limb_shift + 1U], d[i + limb_shift], bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
                 }
                 d[new_size - 1U] = d[old_size - 1U] >> bshift;
             }
@@ -288,7 +288,7 @@ struct BigIntBitwise : public BigIntArithmetic {
         } else {
             const auto bshift{static_cast<std::uint32_t>(bit_shift)};
             for (std::size_t i{0}; i + 1U < new_size; ++i) {
-                out[i] = shrd64(src[i + 1U], src[i], bshift);
+                out[i] = shrd64(src[i + 1U], src[i], bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
             }
             out[new_size - 1U] = src[new_size - 1U] >> bshift;
         }
@@ -303,7 +303,7 @@ struct BigIntBitwise : public BigIntArithmetic {
     /// <param name="res">Output storage. / 輸出結果儲存體。</param>
     /// <param name="a">Input operand storage. / 運算元儲存體。</param>
     static NUMERIC_CONSTEXPR_20 auto bitwise_not(BigIntStorage& res, const BigIntStorage& a) -> void {
-        if (a.m_size == 0U || a.m_sign == 0) {
+        if (a.m_size == 0U || a.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             res.set_uint64(1ULL, -1);
             return;
         }

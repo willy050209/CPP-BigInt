@@ -460,7 +460,7 @@ public:
     /// 具備溢位檢查之 64 位元有符號整數安全轉換介面。
     /// </summary>
     [[nodiscard]] NUMERIC_CONSTEXPR_20 auto try_to_int64() const noexcept -> std::expected<std::int64_t, BigIntError> {
-        if (this->m_size == 0U || this->m_sign == 0) {
+        if (this->m_size == 0U || this->m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
             return std::int64_t{0};
         }
         if (this->m_size > 1U) {
@@ -504,7 +504,7 @@ public:
         if (this->m_size == 0U) return 0;
         const std::uint64_t mag{this->as_span()[0]};
         if (this->m_sign < 0) {
-            return -static_cast<std::int64_t>(mag);
+            return static_cast<std::int64_t>(0ULL - mag);
         }
         return static_cast<std::int64_t>(mag);
     }
@@ -751,7 +751,7 @@ public:
 
     template <std::size_t OtherLimbs>
     NUMERIC_CONSTEXPR_20 auto operator*=(const BasicBigInt<OtherLimbs>& rhs) -> BasicBigInt& {
-        if (this->m_size == 0U || this->m_sign == 0) {
+        if (this->m_size == 0U || this->m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
             return *this;
         }
         if (rhs.m_size == 0U || rhs.m_sign == 0) {

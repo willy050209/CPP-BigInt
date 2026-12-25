@@ -252,6 +252,7 @@ struct BigIntArithmetic : public BigIntIntrinsics {
         // Alias backup is only needed when res aliases the shorter operand and may reallocate
         // 僅於 res 別名較短運算元並可能重新配置時才需備份（避開常規熱路徑之堆疊歸零與 EH 開銷）
         if ((&res == &a && a_len < b_len) || (&res == &b && b_len < a_len)) {
+            // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
             if (std::is_constant_evaluated()) {
                 std::array<std::uint64_t, 128> ce_stack{};
                 std::vector<std::uint64_t> ce_heap{};
@@ -298,6 +299,7 @@ struct BigIntArithmetic : public BigIntIntrinsics {
                 }
                 return;
             }
+            // GCOVR_EXCL_STOP
 
             if (&res == &a) {
                 if (a_len <= 128U) {
@@ -463,6 +465,7 @@ struct BigIntArithmetic : public BigIntIntrinsics {
         }
 
         if (&res == &b) {
+            // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
             if (std::is_constant_evaluated()) {
                 std::array<std::uint64_t, 128> b_stack{};
                 std::vector<std::uint64_t> b_heap{};
@@ -474,6 +477,7 @@ struct BigIntArithmetic : public BigIntIntrinsics {
                     b_heap.assign(b.as_span().begin(), b.as_span().end());
                     b_span = std::span<const std::uint64_t>{b_heap};
                 }
+                res.resize(a_len, 0ULL);
                 const std::span<const std::uint64_t> a_span{a.as_span()};
                 const std::span<std::uint64_t> out_span{res.as_span()};
                 std::uint8_t borrow{0};
@@ -487,12 +491,24 @@ struct BigIntArithmetic : public BigIntIntrinsics {
                 if (borrow == 0U && i < a_len) {
                     BigIntStorage::copy_limbs(out_span.subspan(i), a_span.subspan(i, a_len - i));
                 }
-                res.m_size = static_cast<std::uint32_t>(a_len);
+                std::size_t sz{a_len};
+                while (sz > 0U && out_span[sz - 1U] == 0ULL) {
+                    --sz;
+                }
+                res.m_size = static_cast<std::uint32_t>(sz);
+                if (sz == 0U) {
+                    res.m_sign = 0;
+                }
+                if (sz <= res.m_sbo_capacity) {
+                    res.shrink_to_sbo_if_possible();
+                }
                 return;
             }
+            // GCOVR_EXCL_STOP
             if (b_len <= 128U) {
                 std::array<std::uint64_t, 128> b_stack;
                 std::ranges::copy(b.as_span(), b_stack.begin());
+                res.resize(a_len, 0ULL);
                 const std::span<const std::uint64_t> a_span{a.as_span()};
                 const std::span<std::uint64_t> out_span{res.as_span()};
                 std::uint8_t borrow{0};
@@ -506,10 +522,21 @@ struct BigIntArithmetic : public BigIntIntrinsics {
                 if (borrow == 0U && i < a_len) {
                     BigIntStorage::copy_limbs(out_span.subspan(i), a_span.subspan(i, a_len - i));
                 }
-                res.m_size = static_cast<std::uint32_t>(a_len);
+                std::size_t sz{a_len};
+                while (sz > 0U && out_span[sz - 1U] == 0ULL) {
+                    --sz;
+                }
+                res.m_size = static_cast<std::uint32_t>(sz);
+                if (sz == 0U) {
+                    res.m_sign = 0;
+                }
+                if (sz <= res.m_sbo_capacity) {
+                    res.shrink_to_sbo_if_possible();
+                }
                 return;
             }
             std::vector<std::uint64_t> b_heap(b.as_span().begin(), b.as_span().end());
+            res.resize(a_len, 0ULL);
             const std::span<const std::uint64_t> a_span{a.as_span()};
             const std::span<std::uint64_t> out_span{res.as_span()};
             std::uint8_t borrow{0};
@@ -523,7 +550,17 @@ struct BigIntArithmetic : public BigIntIntrinsics {
             if (borrow == 0U && i < a_len) {
                 BigIntStorage::copy_limbs(out_span.subspan(i), a_span.subspan(i, a_len - i));
             }
-            res.m_size = static_cast<std::uint32_t>(a_len);
+            std::size_t sz{a_len};
+            while (sz > 0U && out_span[sz - 1U] == 0ULL) {
+                --sz;
+            }
+            res.m_size = static_cast<std::uint32_t>(sz);
+            if (sz == 0U) {
+                res.m_sign = 0;
+            }
+            if (sz <= res.m_sbo_capacity) {
+                res.shrink_to_sbo_if_possible();
+            }
             return;
         }
 
