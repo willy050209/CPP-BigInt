@@ -133,7 +133,8 @@ with zipfile.ZipFile(pkgs[0]) as zf:
     names = zf.namelist()
     assert "runtimes/win-x64/native/bigint_c.dll" in names, f"Missing win-x64 dll in {names}"
     assert "runtimes/linux-x64/native/libbigint_c.so" in names, f"Missing linux-x64 so in {names}"
-print("[PASS] NuGet package contains both win-x64/native/bigint_c.dll and linux-x64/native/libbigint_c.so")
+    assert "runtimes/linux-arm64/native/libbigint_c.so" in names, f"Missing linux-arm64 so in {names}"
+print("[PASS] NuGet package contains win-x64/native/bigint_c.dll, linux-x64/native/libbigint_c.so, and linux-arm64/native/libbigint_c.so")
 PY
     rm -rf "$PACK_OUT"
     echo ">>> .NET 10 Cross-Language Validation: PASSED!"
