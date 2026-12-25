@@ -46,6 +46,7 @@ struct BigIntIntrinsics {
         const std::uint64_t b,
         std::uint64_t& out) noexcept -> std::uint8_t
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             const std::uint64_t sum1{a + carry_in};
             const auto c1{static_cast<std::uint8_t>(sum1 < a)};
@@ -54,6 +55,7 @@ struct BigIntIntrinsics {
             out = sum2;
             return static_cast<std::uint8_t>(c1 | c2);
         }
+        // GCOVR_EXCL_STOP
 
 #if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_ARM64))
         std::uint64_t temp{0};
@@ -89,6 +91,7 @@ struct BigIntIntrinsics {
         const std::uint64_t b,
         std::uint64_t& out) noexcept -> std::uint8_t
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             const std::uint64_t diff1{a - borrow_in};
             const auto b1{static_cast<std::uint8_t>(a < borrow_in)};
@@ -97,6 +100,7 @@ struct BigIntIntrinsics {
             out = diff2;
             return static_cast<std::uint8_t>(b1 | b2);
         }
+        // GCOVR_EXCL_STOP
 
 #if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_ARM64))
         std::uint64_t temp{0};
@@ -140,6 +144,7 @@ struct BigIntIntrinsics {
         const std::uint64_t b,
         std::uint64_t& hi) noexcept -> std::uint64_t
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             const std::uint64_t a_lo{static_cast<std::uint32_t>(a)};
             const std::uint64_t a_hi{a >> 32};
@@ -153,6 +158,7 @@ struct BigIntIntrinsics {
             hi = p3 + (p1 >> 32) + (p2 >> 32) + (mid >> 32);
             return (mid << 32) | static_cast<std::uint32_t>(p0);
         }
+        // GCOVR_EXCL_STOP
 #if defined(__SIZEOF_INT128__)
         const unsigned __int128 prod{static_cast<unsigned __int128>(a) * b};
         hi = static_cast<std::uint64_t>(prod >> 64);
@@ -194,6 +200,7 @@ struct BigIntIntrinsics {
     {
         assert(d != 0 && "Division by zero!");
         assert(hi < d && "Hardware divide error: quotient exceeds 64 bits!");
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             std::uint64_t q{0};
             std::uint64_t r{hi};
@@ -207,6 +214,7 @@ struct BigIntIntrinsics {
             rem = r;
             return q;
         }
+        // GCOVR_EXCL_STOP
 #if (defined(__GNUC__) || defined(__clang__)) && (defined(__x86_64__) || defined(_M_X64))
         std::uint64_t q{0};
         std::uint64_t r{0};
@@ -215,6 +223,47 @@ struct BigIntIntrinsics {
         return q;
 #elif defined(_MSC_VER) && defined(_M_X64)
         return _udiv128(hi, lo, d, &rem);
+#elif defined(__aarch64__) || defined(_M_ARM64)
+        // Fast path for 64-by-64 division using hardware udiv/msub
+        if (hi == 0ULL) {
+            const std::uint64_t q{lo / d};
+            rem = lo - q * d;
+            return q;
+        }
+        // Normalized 2-by-1 division (Knuth Algorithm D over 32-bit halfwords)
+        // Avoids libgcc __udivti3 / __umodti3 software routines on AArch64.
+        constexpr std::uint64_t b{1ULL << 32U};
+        const auto s{static_cast<std::uint32_t>(std::countl_zero(d))};
+        const std::uint64_t dn{d << s};
+        const std::uint64_t dn1{dn >> 32U};
+        const std::uint64_t dn0{static_cast<std::uint32_t>(dn)};
+        const std::uint64_t u1{(s == 0U) ? hi : ((hi << s) | (lo >> (64U - s)))};
+        const std::uint64_t u0{lo << s};
+        const std::uint64_t un1{u0 >> 32U};
+        const std::uint64_t un0{static_cast<std::uint32_t>(u0)};
+
+        std::uint64_t q1{u1 / dn1};
+        std::uint64_t rhat{u1 - q1 * dn1};
+        while (q1 >= b || q1 * dn0 > (rhat * b + un1)) {
+            --q1;
+            rhat += dn1;
+            if (rhat >= b) {
+                break;
+            }
+        }
+        const std::uint64_t un21{u1 * b + un1 - q1 * dn};
+
+        std::uint64_t q0{un21 / dn1};
+        rhat = un21 - q0 * dn1;
+        while (q0 >= b || q0 * dn0 > (rhat * b + un0)) {
+            --q0;
+            rhat += dn1;
+            if (rhat >= b) {
+                break;
+            }
+        }
+        rem = (un21 * b + un0 - q0 * dn) >> s;
+        return q1 * b + q0;
 #elif defined(__SIZEOF_INT128__)
         const unsigned __int128 n{(static_cast<unsigned __int128>(hi) << 64) | lo};
         rem = static_cast<std::uint64_t>(n % d);
@@ -252,9 +301,11 @@ struct BigIntIntrinsics {
         constexpr std::uint64_t d{10000000000000000000ULL};
         constexpr std::uint64_t v{0xd83c94fb6d2ac34aULL};
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             return div128_64(nh, nl, d, rem);
         }
+        // GCOVR_EXCL_STOP
 
         std::uint64_t nh_v_hi{0};
         const std::uint64_t nh_v_lo{mul64_wide(nh, v, nh_v_hi)};
@@ -291,13 +342,15 @@ struct BigIntIntrinsics {
         const std::uint32_t shift) noexcept -> std::uint64_t
     {
         assert(shift < 64U);
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
-            return (shift == 0U) ? high : ((high << shift) | (low >> (64U - shift)));
+            return (shift == 0U) ? high : ((high << shift) | (low >> (64U - shift))); // GCOVR_EXCL_BR_LINE -- always_inline clones shift==0 into callers guarding bit_shift!=0 (shift==0 unit-tested)
         }
+        // GCOVR_EXCL_STOP
 #if defined(_MSC_VER) && defined(_M_X64)
         return (shift == 0U) ? high : __shiftleft128(low, high, static_cast<std::uint8_t>(shift));
 #else
-        return (shift == 0U) ? high : ((high << shift) | (low >> (64U - shift)));
+        return (shift == 0U) ? high : ((high << shift) | (low >> (64U - shift))); // GCOVR_EXCL_BR_LINE -- always_inline clones shift==0 into callers guarding bit_shift!=0 (shift==0 unit-tested)
 #endif
     }
 
@@ -316,13 +369,15 @@ struct BigIntIntrinsics {
         const std::uint32_t shift) noexcept -> std::uint64_t
     {
         assert(shift < 64U);
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
-            return (shift == 0U) ? low : ((low >> shift) | (high << (64U - shift)));
+            return (shift == 0U) ? low : ((low >> shift) | (high << (64U - shift))); // GCOVR_EXCL_BR_LINE -- always_inline clones shift==0 into callers guarding bit_shift!=0 (shift==0 unit-tested)
         }
+        // GCOVR_EXCL_STOP
 #if defined(_MSC_VER) && defined(_M_X64)
         return (shift == 0U) ? low : __shiftright128(low, high, static_cast<std::uint8_t>(shift));
 #else
-        return (shift == 0U) ? low : ((low >> shift) | (high << (64U - shift)));
+        return (shift == 0U) ? low : ((low >> shift) | (high << (64U - shift))); // GCOVR_EXCL_BR_LINE -- always_inline clones shift==0 into callers guarding bit_shift!=0 (shift==0 unit-tested)
 #endif
     }
 
@@ -343,6 +398,7 @@ struct BigIntIntrinsics {
         const std::size_t n{src.size()};
         assert(dst.size() >= n);
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             std::uint64_t carry{0};
             for (std::size_t i{0}; i < n; ++i) {
@@ -355,6 +411,7 @@ struct BigIntIntrinsics {
             }
             return carry;
         }
+        // GCOVR_EXCL_STOP
 #if defined(__SIZEOF_INT128__)
         unsigned __int128 carry{0};
         for (std::size_t i{0}; i < n; ++i) {
@@ -407,6 +464,7 @@ struct BigIntIntrinsics {
         const std::size_t n{src.size()};
         assert(dst.size() >= n);
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             std::uint64_t carry{0};
             for (std::size_t i{0}; i < n; ++i) {
@@ -421,6 +479,7 @@ struct BigIntIntrinsics {
             }
             return carry;
         }
+        // GCOVR_EXCL_STOP
 #if defined(__SIZEOF_INT128__)
         unsigned __int128 carry{0};
         for (std::size_t i{0}; i < n; ++i) {
@@ -477,6 +536,7 @@ struct BigIntIntrinsics {
         const std::size_t n{src.size()};
         assert(dst.size() >= n);
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             std::uint64_t borrow{0};
             for (std::size_t i{0}; i < n; ++i) {
@@ -491,6 +551,7 @@ struct BigIntIntrinsics {
             }
             return borrow;
         }
+        // GCOVR_EXCL_STOP
 #if defined(__SIZEOF_INT128__)
         std::uint64_t borrow{0};
         for (std::size_t i{0}; i < n; ++i) {

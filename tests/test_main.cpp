@@ -14,6 +14,7 @@ auto run_test_bitset() -> void;
 auto run_test_constexpr() -> void;
 auto run_test_bz_division() -> void;
 auto run_test_toom3() -> void;
+auto run_test_coverage_edge_cases() -> void;
 
 int main() {
     std::cout << std::unitbuf;
@@ -27,6 +28,7 @@ int main() {
     run_test_constexpr();
     run_test_bz_division();
     run_test_toom3();
+    run_test_coverage_edge_cases();
 
     const auto& stats = numeric::test::GetGlobalTestStats();
     std::cout << "========================================\n";

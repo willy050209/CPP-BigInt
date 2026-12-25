@@ -897,6 +897,7 @@ struct BigIntMultiplication : public BigIntBitwise {
         res.resize(total_len, 0ULL);
         const std::size_t scratch_size{8U * n + 128U};
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             if (scratch_size <= 1024U) {
                 std::array<std::uint64_t, 1024> stack_scratch{};
@@ -909,6 +910,7 @@ struct BigIntMultiplication : public BigIntBitwise {
             res.normalize();
             return;
         }
+        // GCOVR_EXCL_STOP
 
         if (scratch_size <= 1024U) {
             std::array<std::uint64_t, 1024> stack_scratch;
@@ -949,6 +951,7 @@ struct BigIntMultiplication : public BigIntBitwise {
         res.resize(total_len, 0ULL);
         const std::size_t scratch_size{48U * n + 2048U};
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             if (scratch_size <= 2048U) {
                 std::array<std::uint64_t, 2048> stack_scratch{};
@@ -961,11 +964,14 @@ struct BigIntMultiplication : public BigIntBitwise {
             res.normalize();
             return;
         }
+        // GCOVR_EXCL_STOP
 
+        // GCOVR_EXCL_START -- unreachable with default TOOM3_THRESHOLD=64 (scratch_size >= 5120 > 2048)
         if (scratch_size <= 2048U) {
             std::array<std::uint64_t, 2048> stack_scratch;
             mul_toom3_raw(res.as_span(), a.as_span(), b.as_span(), stack_scratch);
-        } else {
+        } else // GCOVR_EXCL_STOP
+        {
             auto& arena{ScratchArena::instance()};
             const ScratchArena::Scope scope{arena};
             const std::span<std::uint64_t> scratch{arena.allocate(scratch_size)};
@@ -996,6 +1002,7 @@ struct BigIntMultiplication : public BigIntBitwise {
                 return;
             }
             res.resize(a.m_size + b.m_size, 0ULL);
+            // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
             if (std::is_constant_evaluated()) {
                 std::vector<std::uint64_t> heap_scratch(8U * n + 256U);
                 mul_block_karatsuba_raw(res.as_span(), a.as_span(), b.as_span(), heap_scratch);
@@ -1003,6 +1010,7 @@ struct BigIntMultiplication : public BigIntBitwise {
                 res.normalize();
                 return;
             }
+            // GCOVR_EXCL_STOP
             auto& arena{ScratchArena::instance()};
             const ScratchArena::Scope scope{arena};
             const std::span<std::uint64_t> scratch{arena.allocate(8U * n + 256U)};

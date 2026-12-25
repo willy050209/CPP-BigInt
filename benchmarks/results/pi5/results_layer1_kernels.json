@@ -1,0 +1,875 @@
+{
+  "target": "Layer1_Kernels",
+  "metrics": [
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Kernel_Add_CPP",
+      "iterations": 50000,
+      "total_ns": 137629,
+      "ns_per_op": 2.75258,
+      "ops_per_sec": 3.63296e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Kernel_Add_GMP",
+      "iterations": 50000,
+      "total_ns": 250869,
+      "ns_per_op": 5.01738,
+      "ops_per_sec": 1.99307e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Kernel_Add_Scalar",
+      "iterations": 50000,
+      "total_ns": 147407,
+      "ns_per_op": 2.94814,
+      "ops_per_sec": 3.39197e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Kernel_Sub_CPP",
+      "iterations": 50000,
+      "total_ns": 138537,
+      "ns_per_op": 2.77074,
+      "ops_per_sec": 3.60914e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Kernel_Sub_GMP",
+      "iterations": 50000,
+      "total_ns": 271647,
+      "ns_per_op": 5.43294,
+      "ops_per_sec": 1.84062e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Kernel_MulSchoolbook_CPP",
+      "iterations": 50000,
+      "total_ns": 393628,
+      "ns_per_op": 7.87256,
+      "ops_per_sec": 1.27023e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Kernel_Mul_CPP",
+      "iterations": 50000,
+      "total_ns": 417832,
+      "ns_per_op": 8.35664,
+      "ops_per_sec": 1.19665e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Kernel_Mul_GMP",
+      "iterations": 50000,
+      "total_ns": 563665,
+      "ns_per_op": 11.2733,
+      "ops_per_sec": 8.87052e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Kernel_Div_CPP",
+      "iterations": 25000,
+      "total_ns": 4.34617e+06,
+      "ns_per_op": 173.847,
+      "ops_per_sec": 5.75219e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Kernel_Div_GMP",
+      "iterations": 25000,
+      "total_ns": 732664,
+      "ns_per_op": 29.3066,
+      "ops_per_sec": 3.41221e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Kernel_Add_CPP",
+      "iterations": 50000,
+      "total_ns": 200814,
+      "ns_per_op": 4.01628,
+      "ops_per_sec": 2.48987e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Kernel_Add_GMP",
+      "iterations": 50000,
+      "total_ns": 271740,
+      "ns_per_op": 5.4348,
+      "ops_per_sec": 1.83999e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Kernel_Add_Scalar",
+      "iterations": 50000,
+      "total_ns": 224647,
+      "ns_per_op": 4.49294,
+      "ops_per_sec": 2.22571e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Kernel_Sub_CPP",
+      "iterations": 50000,
+      "total_ns": 205703,
+      "ns_per_op": 4.11406,
+      "ops_per_sec": 2.43069e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Kernel_Sub_GMP",
+      "iterations": 50000,
+      "total_ns": 292499,
+      "ns_per_op": 5.84998,
+      "ops_per_sec": 1.70941e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Kernel_MulSchoolbook_CPP",
+      "iterations": 50000,
+      "total_ns": 917701,
+      "ns_per_op": 18.354,
+      "ops_per_sec": 5.4484e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Kernel_Mul_CPP",
+      "iterations": 50000,
+      "total_ns": 959349,
+      "ns_per_op": 19.187,
+      "ops_per_sec": 5.21187e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Kernel_Mul_GMP",
+      "iterations": 50000,
+      "total_ns": 805423,
+      "ns_per_op": 16.1085,
+      "ops_per_sec": 6.20792e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Kernel_Div_CPP",
+      "iterations": 25000,
+      "total_ns": 5.88333e+06,
+      "ns_per_op": 235.333,
+      "ops_per_sec": 4.24929e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Kernel_Div_GMP",
+      "iterations": 25000,
+      "total_ns": 1.3895e+06,
+      "ns_per_op": 55.5798,
+      "ops_per_sec": 1.79921e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Kernel_Add_CPP",
+      "iterations": 50000,
+      "total_ns": 338943,
+      "ns_per_op": 6.77886,
+      "ops_per_sec": 1.47517e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Kernel_Add_GMP",
+      "iterations": 50000,
+      "total_ns": 292702,
+      "ns_per_op": 5.85404,
+      "ops_per_sec": 1.70822e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Kernel_Add_Scalar",
+      "iterations": 50000,
+      "total_ns": 420554,
+      "ns_per_op": 8.41108,
+      "ops_per_sec": 1.18891e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Kernel_Sub_CPP",
+      "iterations": 50000,
+      "total_ns": 364443,
+      "ns_per_op": 7.28886,
+      "ops_per_sec": 1.37196e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Kernel_Sub_GMP",
+      "iterations": 50000,
+      "total_ns": 313555,
+      "ns_per_op": 6.2711,
+      "ops_per_sec": 1.59462e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Kernel_MulSchoolbook_CPP",
+      "iterations": 50000,
+      "total_ns": 2.39896e+06,
+      "ns_per_op": 47.9791,
+      "ops_per_sec": 2.08424e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Kernel_Mul_CPP",
+      "iterations": 50000,
+      "total_ns": 2.4039e+06,
+      "ns_per_op": 48.078,
+      "ops_per_sec": 2.07995e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Kernel_Mul_GMP",
+      "iterations": 50000,
+      "total_ns": 2.37223e+06,
+      "ns_per_op": 47.4447,
+      "ops_per_sec": 2.10772e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Kernel_Div_CPP",
+      "iterations": 25000,
+      "total_ns": 6.77035e+06,
+      "ns_per_op": 270.814,
+      "ops_per_sec": 3.69257e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Kernel_Div_GMP",
+      "iterations": 25000,
+      "total_ns": 2.28925e+06,
+      "ns_per_op": 91.5701,
+      "ops_per_sec": 1.09206e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Kernel_Add_CPP",
+      "iterations": 5000,
+      "total_ns": 60241,
+      "ns_per_op": 12.0482,
+      "ops_per_sec": 8.3e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Kernel_Add_GMP",
+      "iterations": 5000,
+      "total_ns": 40000,
+      "ns_per_op": 8,
+      "ops_per_sec": 1.25e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Kernel_Add_Scalar",
+      "iterations": 5000,
+      "total_ns": 83611,
+      "ns_per_op": 16.7222,
+      "ops_per_sec": 5.98007e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Kernel_Sub_CPP",
+      "iterations": 5000,
+      "total_ns": 68055,
+      "ns_per_op": 13.611,
+      "ops_per_sec": 7.347e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Kernel_Sub_GMP",
+      "iterations": 5000,
+      "total_ns": 42056,
+      "ns_per_op": 8.4112,
+      "ops_per_sec": 1.18889e+08
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Kernel_MulSchoolbook_CPP",
+      "iterations": 5000,
+      "total_ns": 936367,
+      "ns_per_op": 187.273,
+      "ops_per_sec": 5.33979e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Kernel_Mul_CPP",
+      "iterations": 5000,
+      "total_ns": 936071,
+      "ns_per_op": 187.214,
+      "ops_per_sec": 5.34148e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Kernel_Mul_GMP",
+      "iterations": 5000,
+      "total_ns": 941478,
+      "ns_per_op": 188.296,
+      "ops_per_sec": 5.3108e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Kernel_Div_CPP",
+      "iterations": 2000,
+      "total_ns": 674128,
+      "ns_per_op": 337.064,
+      "ops_per_sec": 2.9668e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Kernel_Div_GMP",
+      "iterations": 2000,
+      "total_ns": 280351,
+      "ns_per_op": 140.175,
+      "ops_per_sec": 7.13391e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Kernel_Add_CPP",
+      "iterations": 5000,
+      "total_ns": 116815,
+      "ns_per_op": 23.363,
+      "ops_per_sec": 4.28027e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Kernel_Add_GMP",
+      "iterations": 5000,
+      "total_ns": 53667,
+      "ns_per_op": 10.7334,
+      "ops_per_sec": 9.31671e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Kernel_Add_Scalar",
+      "iterations": 5000,
+      "total_ns": 175536,
+      "ns_per_op": 35.1072,
+      "ops_per_sec": 2.84842e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Kernel_Sub_CPP",
+      "iterations": 5000,
+      "total_ns": 131944,
+      "ns_per_op": 26.3888,
+      "ops_per_sec": 3.78949e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Kernel_Sub_GMP",
+      "iterations": 5000,
+      "total_ns": 53648,
+      "ns_per_op": 10.7296,
+      "ops_per_sec": 9.32001e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Kernel_MulSchoolbook_CPP",
+      "iterations": 5000,
+      "total_ns": 3.77856e+06,
+      "ns_per_op": 755.712,
+      "ops_per_sec": 1.32326e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Kernel_Mul_CPP",
+      "iterations": 5000,
+      "total_ns": 3.16075e+06,
+      "ns_per_op": 632.15,
+      "ops_per_sec": 1.5819e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Kernel_Mul_GMP",
+      "iterations": 5000,
+      "total_ns": 3.12286e+06,
+      "ns_per_op": 624.572,
+      "ops_per_sec": 1.6011e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Kernel_Div_CPP",
+      "iterations": 2000,
+      "total_ns": 1.06526e+06,
+      "ns_per_op": 532.628,
+      "ops_per_sec": 1.87748e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Kernel_Div_GMP",
+      "iterations": 2000,
+      "total_ns": 554035,
+      "ns_per_op": 277.017,
+      "ops_per_sec": 3.60988e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Kernel_Add_CPP",
+      "iterations": 2000,
+      "total_ns": 95407,
+      "ns_per_op": 47.7035,
+      "ops_per_sec": 2.09628e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Kernel_Add_GMP",
+      "iterations": 2000,
+      "total_ns": 41296,
+      "ns_per_op": 20.648,
+      "ops_per_sec": 4.84308e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Kernel_Add_Scalar",
+      "iterations": 2000,
+      "total_ns": 145426,
+      "ns_per_op": 72.713,
+      "ops_per_sec": 1.37527e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Kernel_Sub_CPP",
+      "iterations": 2000,
+      "total_ns": 107426,
+      "ns_per_op": 53.713,
+      "ops_per_sec": 1.86175e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Kernel_Sub_GMP",
+      "iterations": 2000,
+      "total_ns": 41167,
+      "ns_per_op": 20.5835,
+      "ops_per_sec": 4.85826e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Kernel_MulSchoolbook_CPP",
+      "iterations": 2000,
+      "total_ns": 6.00183e+06,
+      "ns_per_op": 3000.92,
+      "ops_per_sec": 333232
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Kernel_Mul_CPP",
+      "iterations": 2000,
+      "total_ns": 4.1253e+06,
+      "ns_per_op": 2062.65,
+      "ops_per_sec": 484813
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Kernel_Mul_GMP",
+      "iterations": 2000,
+      "total_ns": 3.96075e+06,
+      "ns_per_op": 1980.37,
+      "ops_per_sec": 504955
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Kernel_Div_CPP",
+      "iterations": 1000,
+      "total_ns": 1.16559e+06,
+      "ns_per_op": 1165.59,
+      "ops_per_sec": 857935
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Kernel_Div_GMP",
+      "iterations": 1000,
+      "total_ns": 749572,
+      "ns_per_op": 749.572,
+      "ops_per_sec": 1.33409e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Kernel_Add_CPP",
+      "iterations": 1000,
+      "total_ns": 97629,
+      "ns_per_op": 97.629,
+      "ops_per_sec": 1.02429e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Kernel_Add_GMP",
+      "iterations": 1000,
+      "total_ns": 40593,
+      "ns_per_op": 40.593,
+      "ops_per_sec": 2.46348e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Kernel_Add_Scalar",
+      "iterations": 1000,
+      "total_ns": 147981,
+      "ns_per_op": 147.981,
+      "ops_per_sec": 6.75762e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Kernel_Sub_CPP",
+      "iterations": 1000,
+      "total_ns": 109148,
+      "ns_per_op": 109.148,
+      "ops_per_sec": 9.16187e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Kernel_Sub_GMP",
+      "iterations": 1000,
+      "total_ns": 40741,
+      "ns_per_op": 40.741,
+      "ops_per_sec": 2.45453e+07
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Kernel_Mul_CPP",
+      "iterations": 1000,
+      "total_ns": 6.63076e+06,
+      "ns_per_op": 6630.76,
+      "ops_per_sec": 150812
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Kernel_Mul_GMP",
+      "iterations": 1000,
+      "total_ns": 6.32448e+06,
+      "ns_per_op": 6324.48,
+      "ops_per_sec": 158116
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Kernel_Div_CPP",
+      "iterations": 500,
+      "total_ns": 1.6074e+06,
+      "ns_per_op": 3214.8,
+      "ops_per_sec": 311061
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Kernel_Div_GMP",
+      "iterations": 500,
+      "total_ns": 1.2079e+06,
+      "ns_per_op": 2415.81,
+      "ops_per_sec": 413941
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Kernel_Add_CPP",
+      "iterations": 50,
+      "total_ns": 19019,
+      "ns_per_op": 380.38,
+      "ops_per_sec": 2.62895e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Kernel_Add_GMP",
+      "iterations": 50,
+      "total_ns": 6797,
+      "ns_per_op": 135.94,
+      "ops_per_sec": 7.35619e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Kernel_Add_Scalar",
+      "iterations": 50,
+      "total_ns": 29815,
+      "ns_per_op": 596.3,
+      "ops_per_sec": 1.67701e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Kernel_Sub_CPP",
+      "iterations": 50,
+      "total_ns": 21760,
+      "ns_per_op": 435.2,
+      "ops_per_sec": 2.29779e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Kernel_Sub_GMP",
+      "iterations": 50,
+      "total_ns": 6926,
+      "ns_per_op": 138.52,
+      "ops_per_sec": 7.21917e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Kernel_Mul_CPP",
+      "iterations": 30,
+      "total_ns": 1.97209e+06,
+      "ns_per_op": 65736.2,
+      "ops_per_sec": 15212.3
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Kernel_Mul_GMP",
+      "iterations": 30,
+      "total_ns": 1.34211e+06,
+      "ns_per_op": 44736.9,
+      "ops_per_sec": 22352.9
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Kernel_Div_CPP",
+      "iterations": 20,
+      "total_ns": 660535,
+      "ns_per_op": 33026.8,
+      "ops_per_sec": 30278.5
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Kernel_Div_GMP",
+      "iterations": 20,
+      "total_ns": 424888,
+      "ns_per_op": 21244.4,
+      "ops_per_sec": 47071.2
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Kernel_Add_CPP",
+      "iterations": 20,
+      "total_ns": 30204,
+      "ns_per_op": 1510.2,
+      "ops_per_sec": 662164
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Kernel_Add_GMP",
+      "iterations": 20,
+      "total_ns": 11241,
+      "ns_per_op": 562.05,
+      "ops_per_sec": 1.7792e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Kernel_Add_Scalar",
+      "iterations": 20,
+      "total_ns": 47740,
+      "ns_per_op": 2387,
+      "ops_per_sec": 418936
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Kernel_Sub_CPP",
+      "iterations": 20,
+      "total_ns": 34797,
+      "ns_per_op": 1739.85,
+      "ops_per_sec": 574762
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Kernel_Sub_GMP",
+      "iterations": 20,
+      "total_ns": 11093,
+      "ns_per_op": 554.65,
+      "ops_per_sec": 1.80294e+06
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Kernel_Mul_CPP",
+      "iterations": 10,
+      "total_ns": 6.11663e+06,
+      "ns_per_op": 611663,
+      "ops_per_sec": 1634.89
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Kernel_Mul_GMP",
+      "iterations": 10,
+      "total_ns": 3.14114e+06,
+      "ns_per_op": 314114,
+      "ops_per_sec": 3183.56
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Kernel_Div_CPP",
+      "iterations": 10,
+      "total_ns": 3.2808e+06,
+      "ns_per_op": 328080,
+      "ops_per_sec": 3048.03
+    },
+    {
+      "layer": "layer1_kernel",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Kernel_Div_GMP",
+      "iterations": 10,
+      "total_ns": 1.9791e+06,
+      "ns_per_op": 197910,
+      "ops_per_sec": 5052.79
+    }
+  ]
+}

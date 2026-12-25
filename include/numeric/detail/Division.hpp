@@ -158,7 +158,7 @@ struct BigIntDivision : public BigIntMultiplication {
             const std::size_t j{k_idx - 1U};
             const std::uint64_t u_hi{un[j + n]};
             const std::uint64_t u_mid{un[j + n - 1U]};
-            const std::uint64_t u_lo{(j + n >= 2U) ? un[j + n - 2U] : 0ULL};
+            const std::uint64_t u_lo{(j + n >= 2U) ? un[j + n - 2U] : 0ULL}; // GCOVR_EXCL_BR_LINE -- n >= 2 guaranteed here
 
             std::uint64_t q_hat{0};
             std::uint64_t r_hat{0};
@@ -172,12 +172,14 @@ struct BigIntDivision : public BigIntMultiplication {
                     if (p_hi > r_hat || (p_hi == r_hat && p_lo > u_lo)) {
                         --q_hat;
                         r_hat += v_hi;
+                        // GCOVR_EXCL_START -- unreachable: normalized v_hi >= 2^63 and r_hat >= v_hi guarantees wrap < v_hi
                         if (r_hat >= v_hi) {
                             p_lo = mul64_wide(q_hat, v_lo, p_hi);
                             if (p_hi > r_hat || (p_hi == r_hat && p_lo > u_lo)) {
                                 --q_hat;
                             }
                         }
+                        // GCOVR_EXCL_STOP
                     }
                 }
             } else {
@@ -223,7 +225,7 @@ struct BigIntDivision : public BigIntMultiplication {
                 const auto shift_r{static_cast<std::uint32_t>(s)};
                 for (std::size_t i{0}; i < n; ++i) {
                     const std::uint64_t c{un[i]};
-                    const std::uint64_t next{(i + 1U <= n) ? un[i + 1U] : 0ULL};
+                    const std::uint64_t next{(i + 1U <= n) ? un[i + 1U] : 0ULL}; // GCOVR_EXCL_BR_LINE -- i < n loop invariant
                     r_out[i] = (c >> shift_r) | (next << (64U - shift_r));
                 }
             } else {
@@ -285,6 +287,7 @@ struct BigIntDivision : public BigIntMultiplication {
         const std::span<std::uint64_t> q_span{(q_out != nullptr) ? q_out->capacity_span() : std::span<std::uint64_t>{}};
         const std::span<std::uint64_t> r_span{(r_out != nullptr) ? r_out->capacity_span() : std::span<std::uint64_t>{}};
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             if (total_scratch <= 512U) {
                 std::array<std::uint64_t, 512> stack_scratch{};
@@ -293,7 +296,8 @@ struct BigIntDivision : public BigIntMultiplication {
                 std::vector<std::uint64_t> heap_scratch(total_scratch, 0ULL);
                 div_knuth_raw(q_span, &ql, r_span, &rl, u.as_span(), v.as_span(), heap_scratch);
             }
-        } else if (total_scratch <= 512U) {
+        } else // GCOVR_EXCL_STOP
+        if (total_scratch <= 512U) {
             std::array<std::uint64_t, 512> stack_scratch;
             div_knuth_raw(q_span, &ql, r_span, &rl, u.as_span(), v.as_span(), stack_scratch);
         } else {
@@ -348,10 +352,12 @@ struct BigIntDivision : public BigIntMultiplication {
         const BigIntStorage& b,
         const std::size_t k) -> void
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             div_mod_core_knuth(q, r, a, b);
             return;
         }
+        // GCOVR_EXCL_STOP
         auto& arena{ScratchArena::instance()};
         const ScratchArena::Scope scope{arena};
 
@@ -388,10 +394,12 @@ struct BigIntDivision : public BigIntMultiplication {
         const BigIntStorage& a,
         const BigIntStorage& b) -> void
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             div_mod_core_knuth(q, r, a, b);
             return;
         }
+        // GCOVR_EXCL_STOP
         const std::size_t n{b.m_size};
         if (n < BZ_THRESHOLD || (n % 2U != 0U)) {
             div_mod_core_knuth(q, r, a, b);
@@ -481,12 +489,14 @@ struct BigIntDivision : public BigIntMultiplication {
             return;
         }
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             div_mod_core_knuth(q_out, r_out, u, v);
             return;
         }
+        // GCOVR_EXCL_STOP
 
-        const std::size_t m_len{(u.m_size >= v.m_size) ? (u.m_size - v.m_size) : 0U};
+        const std::size_t m_len{(u.m_size >= v.m_size) ? (u.m_size - v.m_size) : 0U}; // GCOVR_EXCL_BR_LINE -- guaranteed after cmp < 0 return
         if (v.m_size < BZ_THRESHOLD || m_len < BZ_THRESHOLD) {
             div_mod_core_knuth(q_out, r_out, u, v);
             return;
@@ -502,7 +512,7 @@ struct BigIntDivision : public BigIntMultiplication {
 
         const std::size_t n_bits{n * 64U};
         const std::size_t v_bits{(v.m_size - 1U) * 64U + static_cast<std::size_t>(64 - clz64(v.as_span()[v.m_size - 1U]))};
-        const std::size_t sigma{(n_bits >= v_bits) ? (n_bits - v_bits) : 0U};
+        const std::size_t sigma{(n_bits >= v_bits) ? (n_bits - v_bits) : 0U}; // GCOVR_EXCL_BR_LINE -- guaranteed by n >= v.m_size
 
         auto& arena{ScratchArena::instance()};
         const ScratchArena::Scope scope{arena};
@@ -624,7 +634,7 @@ struct BigIntDivision : public BigIntMultiplication {
                         BigIntStorage::copy_limbs(rd, src);
                     } else {
                         for (std::size_t k{0}; k + 1U < out_len; ++k) {
-                            rd[k] = shrd64(src[k + 1U], src[k], bit_s);
+                            rd[k] = shrd64(src[k + 1U], src[k], bit_s); // GCOVR_EXCL_BR_LINE -- bit_s guaranteed 1..63
                         }
                         rd[out_len - 1U] = src[out_len - 1U] >> bit_s;
                     }

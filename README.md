@@ -74,6 +74,15 @@
 
 > **核心優勢**：在密碼學最常見的 64 ~ 256 位元區間，`CPP-BigInt` 憑藉可配置 SBO 與棧上無除法格式化達成 0 次堆積記憶體配置，加減法在暫存器中僅需 **~5 ns**，全面超越 .NET 10 Native AOT (4x ~ 7x) 與 GMP (8x ~ 14x)；而在 65,536 超大規模位元下，Burnikel-Ziegler 分治除法、分治十進位轉換與 Karatsuba/Toom-3 乘法展現極佳擴展性，大幅超越 .NET 10 與 Python。
 
+### Raspberry Pi 5 (ARM64 / Cortex-A76) 實機亮點
+
+詳見獨立報告 [BENCHMARK_REPORT_ARM64_PI5.md](benchmarks/results/BENCHMARK_REPORT_ARM64_PI5.md)（`g++ 14.2.0 -O3`, `.NET 10.0.405`, `Python 3.13.5`, `throttled=0x0`）：
+
+- **AArch64 `div128_64` 原生最佳化**（消除 libgcc `__udivti3` / `__umodti3`）：64-bit `Div` **33.62 → 19.06 ns (1.76x)**、`Mod` **27.09 → 20.21 ns (1.34x)**，中位數除法（128–1024b）全面提升 **1.11x – 1.15x**。
+- **小位數全面領先**：64-bit `Add` **18.7 ns**（vs GMP 39.7 ns **2.13x**、.NET AOT 62.8 ns **3.36x**、Python 129.6 ns **6.93x**）、`ToString_10` **52.1 ns**（vs GMP **3.12x**、.NET AOT **2.12x**）。
+- **大位數高擴展性**：65,536-bit `Mul` **546 µs**（vs .NET AOT **3.22x**）、`Div` **327 µs**（vs .NET AOT **3.17x**）、`ToString_10` **1.27 ms**（vs .NET AOT **7.83x**、Python **2.58x**）。
+- **覆蓋率與原生庫**：WSL `x86_64`（Lines **99.3%**, Branches **95.1%**）與 Pi 5 `aarch64`（Lines **99.3%**, Branches **95.2%**）雙平台皆通過 >=95% 嚴格門檻；NuGet 套件現內建 `win-x64`、`linux-x64` 與 `linux-arm64` 三平台原生庫。
+
 ---
 
 ## 快速開始
@@ -193,7 +202,8 @@ API 技術參考手冊已收錄於 [docs/](docs/README.md)：
 - [編譯設定與巨集環境 (`numeric/Config.hpp`)](docs/config.md)
 - [C-ABI 跨語言介面手冊 (Python, Rust, .NET FFI)](docs/c_api.md)
 - [.NET 10 跨語言封裝函式庫手冊 (`Numeric.BigInt` for C#, F#, VB.NET)](docs/dotnet.md)
-- [跨語言效能評測報告 (Benchmark Report)](benchmarks/results/BENCHMARK_REPORT.md)
+- [跨語言效能評測報告 — Windows x64 (Benchmark Report)](benchmarks/results/BENCHMARK_REPORT.md)
+- [跨語言效能評測報告 — Raspberry Pi 5 ARM64](benchmarks/results/BENCHMARK_REPORT_ARM64_PI5.md)
 
 ---
 

@@ -33,7 +33,7 @@ inline void do_not_optimize(const T& value) {
 #if defined(_MSC_VER)
     detail::use_char_ptr(reinterpret_cast<char const volatile*>(&value));
 #elif defined(__GNUC__) || defined(__clang__)
-    asm volatile("" : : "g"(value) : "memory");
+    asm volatile("" : : "r"(&value) : "memory");
 #else
     volatile const void* p = &value;
     (void)p;

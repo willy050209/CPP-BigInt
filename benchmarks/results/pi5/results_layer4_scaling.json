@@ -1,0 +1,825 @@
+{
+  "target": "Layer4_Scaling",
+  "metrics": [
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 64,
+      "operation": "Sweep_Add",
+      "iterations": 1000,
+      "total_ns": 16333,
+      "ns_per_op": 16.333,
+      "ops_per_sec": 6.12257e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 64,
+      "operation": "Sweep_Mul",
+      "iterations": 1000,
+      "total_ns": 6130,
+      "ns_per_op": 6.13,
+      "ops_per_sec": 1.63132e+08
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 64,
+      "operation": "Sweep_Div",
+      "iterations": 400,
+      "total_ns": 7408,
+      "ns_per_op": 18.52,
+      "ops_per_sec": 5.39957e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 128,
+      "operation": "Sweep_Add",
+      "iterations": 1000,
+      "total_ns": 14056,
+      "ns_per_op": 14.056,
+      "ops_per_sec": 7.1144e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 128,
+      "operation": "Sweep_Mul",
+      "iterations": 1000,
+      "total_ns": 27629,
+      "ns_per_op": 27.629,
+      "ops_per_sec": 3.61939e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 128,
+      "operation": "Sweep_Div",
+      "iterations": 400,
+      "total_ns": 29074,
+      "ns_per_op": 72.685,
+      "ops_per_sec": 1.3758e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 192,
+      "operation": "Sweep_Add",
+      "iterations": 1000,
+      "total_ns": 21722,
+      "ns_per_op": 21.722,
+      "ops_per_sec": 4.60363e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 192,
+      "operation": "Sweep_Mul",
+      "iterations": 1000,
+      "total_ns": 70926,
+      "ns_per_op": 70.926,
+      "ops_per_sec": 1.40992e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 192,
+      "operation": "Sweep_Div",
+      "iterations": 400,
+      "total_ns": 34592,
+      "ns_per_op": 86.48,
+      "ops_per_sec": 1.15634e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 256,
+      "operation": "Sweep_Add",
+      "iterations": 1000,
+      "total_ns": 21611,
+      "ns_per_op": 21.611,
+      "ops_per_sec": 4.62727e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 256,
+      "operation": "Sweep_Mul",
+      "iterations": 1000,
+      "total_ns": 90574,
+      "ns_per_op": 90.574,
+      "ops_per_sec": 1.10407e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 256,
+      "operation": "Sweep_Div",
+      "iterations": 400,
+      "total_ns": 37536,
+      "ns_per_op": 93.84,
+      "ops_per_sec": 1.06564e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 384,
+      "operation": "Sweep_Add",
+      "iterations": 400,
+      "total_ns": 22000,
+      "ns_per_op": 55,
+      "ops_per_sec": 1.81818e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 384,
+      "operation": "Sweep_Mul",
+      "iterations": 200,
+      "total_ns": 28055,
+      "ns_per_op": 140.275,
+      "ops_per_sec": 7.12885e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 384,
+      "operation": "Sweep_Div",
+      "iterations": 100,
+      "total_ns": 11685,
+      "ns_per_op": 116.85,
+      "ops_per_sec": 8.55798e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 512,
+      "operation": "Sweep_Add",
+      "iterations": 400,
+      "total_ns": 23834,
+      "ns_per_op": 59.585,
+      "ops_per_sec": 1.67827e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 512,
+      "operation": "Sweep_Mul",
+      "iterations": 200,
+      "total_ns": 41685,
+      "ns_per_op": 208.425,
+      "ops_per_sec": 4.79789e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 512,
+      "operation": "Sweep_Div",
+      "iterations": 100,
+      "total_ns": 15111,
+      "ns_per_op": 151.11,
+      "ops_per_sec": 6.6177e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 768,
+      "operation": "Sweep_Add",
+      "iterations": 400,
+      "total_ns": 27056,
+      "ns_per_op": 67.64,
+      "ops_per_sec": 1.47842e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 768,
+      "operation": "Sweep_Mul",
+      "iterations": 200,
+      "total_ns": 78537,
+      "ns_per_op": 392.685,
+      "ops_per_sec": 2.54657e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 768,
+      "operation": "Sweep_Div",
+      "iterations": 100,
+      "total_ns": 23833,
+      "ns_per_op": 238.33,
+      "ops_per_sec": 4.19586e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 1024,
+      "operation": "Sweep_Add",
+      "iterations": 400,
+      "total_ns": 28648,
+      "ns_per_op": 71.62,
+      "ops_per_sec": 1.39626e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 1024,
+      "operation": "Sweep_Mul",
+      "iterations": 200,
+      "total_ns": 133203,
+      "ns_per_op": 666.015,
+      "ops_per_sec": 1.50147e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 1024,
+      "operation": "Sweep_Div",
+      "iterations": 100,
+      "total_ns": 30630,
+      "ns_per_op": 306.3,
+      "ops_per_sec": 3.26477e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 1536,
+      "operation": "Sweep_Add",
+      "iterations": 400,
+      "total_ns": 32536,
+      "ns_per_op": 81.34,
+      "ops_per_sec": 1.22941e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 1536,
+      "operation": "Sweep_Mul",
+      "iterations": 200,
+      "total_ns": 251888,
+      "ns_per_op": 1259.44,
+      "ops_per_sec": 794004
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 1536,
+      "operation": "Sweep_Div",
+      "iterations": 100,
+      "total_ns": 65240,
+      "ns_per_op": 652.4,
+      "ops_per_sec": 1.5328e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 2048,
+      "operation": "Sweep_Add",
+      "iterations": 400,
+      "total_ns": 38907,
+      "ns_per_op": 97.2675,
+      "ops_per_sec": 1.02809e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 2048,
+      "operation": "Sweep_Mul",
+      "iterations": 200,
+      "total_ns": 452646,
+      "ns_per_op": 2263.23,
+      "ops_per_sec": 441846
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 2048,
+      "operation": "Sweep_Div",
+      "iterations": 100,
+      "total_ns": 73296,
+      "ns_per_op": 732.96,
+      "ops_per_sec": 1.36433e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 3072,
+      "operation": "Sweep_Add",
+      "iterations": 400,
+      "total_ns": 44704,
+      "ns_per_op": 111.76,
+      "ops_per_sec": 8.94775e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 3072,
+      "operation": "Sweep_Mul",
+      "iterations": 200,
+      "total_ns": 791405,
+      "ns_per_op": 3957.03,
+      "ops_per_sec": 252715
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 3072,
+      "operation": "Sweep_Div",
+      "iterations": 100,
+      "total_ns": 200295,
+      "ns_per_op": 2002.95,
+      "ops_per_sec": 499264
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 4096,
+      "operation": "Sweep_Add",
+      "iterations": 400,
+      "total_ns": 55018,
+      "ns_per_op": 137.545,
+      "ops_per_sec": 7.27035e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 4096,
+      "operation": "Sweep_Mul",
+      "iterations": 200,
+      "total_ns": 1.51705e+06,
+      "ns_per_op": 7585.26,
+      "ops_per_sec": 131835
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 4096,
+      "operation": "Sweep_Div",
+      "iterations": 100,
+      "total_ns": 279073,
+      "ns_per_op": 2790.73,
+      "ops_per_sec": 358329
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 6144,
+      "operation": "Sweep_Add",
+      "iterations": 40,
+      "total_ns": 7519,
+      "ns_per_op": 187.975,
+      "ops_per_sec": 5.31986e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 6144,
+      "operation": "Sweep_Mul",
+      "iterations": 20,
+      "total_ns": 278036,
+      "ns_per_op": 13901.8,
+      "ops_per_sec": 71933.1
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 6144,
+      "operation": "Sweep_Div",
+      "iterations": 20,
+      "total_ns": 129610,
+      "ns_per_op": 6480.5,
+      "ops_per_sec": 154309
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 8192,
+      "operation": "Sweep_Add",
+      "iterations": 40,
+      "total_ns": 9481,
+      "ns_per_op": 237.025,
+      "ops_per_sec": 4.21896e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 8192,
+      "operation": "Sweep_Mul",
+      "iterations": 20,
+      "total_ns": 431739,
+      "ns_per_op": 21587,
+      "ops_per_sec": 46324.3
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 8192,
+      "operation": "Sweep_Div",
+      "iterations": 20,
+      "total_ns": 206740,
+      "ns_per_op": 10337,
+      "ops_per_sec": 96739.9
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 12288,
+      "operation": "Sweep_Add",
+      "iterations": 40,
+      "total_ns": 13740,
+      "ns_per_op": 343.5,
+      "ops_per_sec": 2.91121e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 12288,
+      "operation": "Sweep_Mul",
+      "iterations": 20,
+      "total_ns": 856571,
+      "ns_per_op": 42828.6,
+      "ops_per_sec": 23348.9
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 12288,
+      "operation": "Sweep_Div",
+      "iterations": 20,
+      "total_ns": 492794,
+      "ns_per_op": 24639.7,
+      "ops_per_sec": 40584.9
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 16384,
+      "operation": "Sweep_Add",
+      "iterations": 40,
+      "total_ns": 18408,
+      "ns_per_op": 460.2,
+      "ops_per_sec": 2.17297e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 16384,
+      "operation": "Sweep_Mul",
+      "iterations": 20,
+      "total_ns": 1.34651e+06,
+      "ns_per_op": 67325.7,
+      "ops_per_sec": 14853.2
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 16384,
+      "operation": "Sweep_Div",
+      "iterations": 20,
+      "total_ns": 679128,
+      "ns_per_op": 33956.4,
+      "ops_per_sec": 29449.5
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 32768,
+      "operation": "Sweep_Add",
+      "iterations": 40,
+      "total_ns": 34185,
+      "ns_per_op": 854.625,
+      "ops_per_sec": 1.1701e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 32768,
+      "operation": "Sweep_Mul",
+      "iterations": 20,
+      "total_ns": 3.84467e+06,
+      "ns_per_op": 192234,
+      "ops_per_sec": 5202
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 32768,
+      "operation": "Sweep_Div",
+      "iterations": 20,
+      "total_ns": 1.98848e+06,
+      "ns_per_op": 99423.8,
+      "ops_per_sec": 10058
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 65536,
+      "operation": "Sweep_Add",
+      "iterations": 40,
+      "total_ns": 64926,
+      "ns_per_op": 1623.15,
+      "ops_per_sec": 616086
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 65536,
+      "operation": "Sweep_Mul",
+      "iterations": 20,
+      "total_ns": 1.09465e+07,
+      "ns_per_op": 547327,
+      "ops_per_sec": 1827.06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "sweep",
+      "bits": 65536,
+      "operation": "Sweep_Div",
+      "iterations": 20,
+      "total_ns": 5.97815e+06,
+      "ns_per_op": 298907,
+      "ops_per_sec": 3345.52
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 256,
+      "operation": "Crossover_Mul_Schoolbook",
+      "iterations": 20000,
+      "total_ns": 951700,
+      "ns_per_op": 47.585,
+      "ops_per_sec": 2.1015e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 256,
+      "operation": "Crossover_Mul_Karatsuba",
+      "iterations": 20000,
+      "total_ns": 984052,
+      "ns_per_op": 49.2026,
+      "ops_per_sec": 2.03241e+07
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 512,
+      "operation": "Crossover_Mul_Schoolbook",
+      "iterations": 20000,
+      "total_ns": 3.7513e+06,
+      "ns_per_op": 187.565,
+      "ops_per_sec": 5.33148e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 512,
+      "operation": "Crossover_Mul_Karatsuba",
+      "iterations": 20000,
+      "total_ns": 3.76993e+06,
+      "ns_per_op": 188.497,
+      "ops_per_sec": 5.30514e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 768,
+      "operation": "Crossover_Mul_Schoolbook",
+      "iterations": 20000,
+      "total_ns": 8.43027e+06,
+      "ns_per_op": 421.513,
+      "ops_per_sec": 2.3724e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 768,
+      "operation": "Crossover_Mul_Karatsuba",
+      "iterations": 20000,
+      "total_ns": 8.47419e+06,
+      "ns_per_op": 423.71,
+      "ops_per_sec": 2.36011e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 1024,
+      "operation": "Crossover_Mul_Schoolbook",
+      "iterations": 20000,
+      "total_ns": 1.50673e+07,
+      "ns_per_op": 753.364,
+      "ops_per_sec": 1.32738e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 1024,
+      "operation": "Crossover_Mul_Karatsuba",
+      "iterations": 20000,
+      "total_ns": 9.55304e+06,
+      "ns_per_op": 477.652,
+      "ops_per_sec": 2.09357e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 1280,
+      "operation": "Crossover_Mul_Schoolbook",
+      "iterations": 20000,
+      "total_ns": 2.35096e+07,
+      "ns_per_op": 1175.48,
+      "ops_per_sec": 850717
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 1280,
+      "operation": "Crossover_Mul_Karatsuba",
+      "iterations": 20000,
+      "total_ns": 1.40976e+07,
+      "ns_per_op": 704.88,
+      "ops_per_sec": 1.41868e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 1536,
+      "operation": "Crossover_Mul_Schoolbook",
+      "iterations": 20000,
+      "total_ns": 3.38063e+07,
+      "ns_per_op": 1690.31,
+      "ops_per_sec": 591606
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 1536,
+      "operation": "Crossover_Mul_Karatsuba",
+      "iterations": 20000,
+      "total_ns": 1.95868e+07,
+      "ns_per_op": 979.339,
+      "ops_per_sec": 1.0211e+06
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 1792,
+      "operation": "Crossover_Mul_Schoolbook",
+      "iterations": 20000,
+      "total_ns": 4.59457e+07,
+      "ns_per_op": 2297.29,
+      "ops_per_sec": 435296
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 1792,
+      "operation": "Crossover_Mul_Karatsuba",
+      "iterations": 20000,
+      "total_ns": 2.59482e+07,
+      "ns_per_op": 1297.41,
+      "ops_per_sec": 770766
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 2048,
+      "operation": "Crossover_Mul_Schoolbook",
+      "iterations": 20000,
+      "total_ns": 5.99702e+07,
+      "ns_per_op": 2998.51,
+      "ops_per_sec": 333499
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 2048,
+      "operation": "Crossover_Mul_Karatsuba",
+      "iterations": 20000,
+      "total_ns": 2.21706e+07,
+      "ns_per_op": 1108.53,
+      "ops_per_sec": 902094
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 2048,
+      "operation": "Crossover_Div_Knuth",
+      "iterations": 1000,
+      "total_ns": 4.12132e+06,
+      "ns_per_op": 4121.32,
+      "ops_per_sec": 242641
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 2048,
+      "operation": "Crossover_Div_BZ",
+      "iterations": 1000,
+      "total_ns": 6.05474e+06,
+      "ns_per_op": 6054.74,
+      "ops_per_sec": 165160
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 4096,
+      "operation": "Crossover_Div_Knuth",
+      "iterations": 1000,
+      "total_ns": 1.67194e+07,
+      "ns_per_op": 16719.4,
+      "ops_per_sec": 59810.9
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 4096,
+      "operation": "Crossover_Div_BZ",
+      "iterations": 1000,
+      "total_ns": 1.23904e+07,
+      "ns_per_op": 12390.4,
+      "ops_per_sec": 80707.9
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 6144,
+      "operation": "Crossover_Div_Knuth",
+      "iterations": 1000,
+      "total_ns": 3.00365e+07,
+      "ns_per_op": 30036.5,
+      "ops_per_sec": 33292.8
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 6144,
+      "operation": "Crossover_Div_BZ",
+      "iterations": 1000,
+      "total_ns": 2.20732e+07,
+      "ns_per_op": 22073.2,
+      "ops_per_sec": 45303.8
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 8192,
+      "operation": "Crossover_Div_Knuth",
+      "iterations": 1000,
+      "total_ns": 5.19464e+07,
+      "ns_per_op": 51946.4,
+      "ops_per_sec": 19250.6
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 8192,
+      "operation": "Crossover_Div_BZ",
+      "iterations": 1000,
+      "total_ns": 4.11987e+07,
+      "ns_per_op": 41198.7,
+      "ops_per_sec": 24272.6
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 12288,
+      "operation": "Crossover_Div_Knuth",
+      "iterations": 1000,
+      "total_ns": 1.13814e+08,
+      "ns_per_op": 113814,
+      "ops_per_sec": 8786.27
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 12288,
+      "operation": "Crossover_Div_BZ",
+      "iterations": 1000,
+      "total_ns": 7.12113e+07,
+      "ns_per_op": 71211.3,
+      "ops_per_sec": 14042.7
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 16384,
+      "operation": "Crossover_Div_Knuth",
+      "iterations": 1000,
+      "total_ns": 1.99465e+08,
+      "ns_per_op": 199465,
+      "ops_per_sec": 5013.41
+    },
+    {
+      "layer": "layer4_scaling",
+      "tier": "crossover",
+      "bits": 16384,
+      "operation": "Crossover_Div_BZ",
+      "iterations": 1000,
+      "total_ns": 1.26161e+08,
+      "ns_per_op": 126161,
+      "ops_per_sec": 7926.35
+    }
+  ]
+}

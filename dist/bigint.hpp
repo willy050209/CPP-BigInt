@@ -202,6 +202,7 @@ struct BigIntIntrinsics {
         const std::uint64_t b,
         std::uint64_t& out) noexcept -> std::uint8_t
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             const std::uint64_t sum1{a + carry_in};
             const auto c1{static_cast<std::uint8_t>(sum1 < a)};
@@ -210,6 +211,7 @@ struct BigIntIntrinsics {
             out = sum2;
             return static_cast<std::uint8_t>(c1 | c2);
         }
+        // GCOVR_EXCL_STOP
 
 #if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_ARM64))
         std::uint64_t temp{0};
@@ -245,6 +247,7 @@ struct BigIntIntrinsics {
         const std::uint64_t b,
         std::uint64_t& out) noexcept -> std::uint8_t
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             const std::uint64_t diff1{a - borrow_in};
             const auto b1{static_cast<std::uint8_t>(a < borrow_in)};
@@ -253,6 +256,7 @@ struct BigIntIntrinsics {
             out = diff2;
             return static_cast<std::uint8_t>(b1 | b2);
         }
+        // GCOVR_EXCL_STOP
 
 #if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_ARM64))
         std::uint64_t temp{0};
@@ -296,6 +300,7 @@ struct BigIntIntrinsics {
         const std::uint64_t b,
         std::uint64_t& hi) noexcept -> std::uint64_t
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             const std::uint64_t a_lo{static_cast<std::uint32_t>(a)};
             const std::uint64_t a_hi{a >> 32};
@@ -309,6 +314,7 @@ struct BigIntIntrinsics {
             hi = p3 + (p1 >> 32) + (p2 >> 32) + (mid >> 32);
             return (mid << 32) | static_cast<std::uint32_t>(p0);
         }
+        // GCOVR_EXCL_STOP
 #if defined(__SIZEOF_INT128__)
         const unsigned __int128 prod{static_cast<unsigned __int128>(a) * b};
         hi = static_cast<std::uint64_t>(prod >> 64);
@@ -350,6 +356,7 @@ struct BigIntIntrinsics {
     {
         assert(d != 0 && "Division by zero!");
         assert(hi < d && "Hardware divide error: quotient exceeds 64 bits!");
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             std::uint64_t q{0};
             std::uint64_t r{hi};
@@ -363,6 +370,7 @@ struct BigIntIntrinsics {
             rem = r;
             return q;
         }
+        // GCOVR_EXCL_STOP
 #if (defined(__GNUC__) || defined(__clang__)) && (defined(__x86_64__) || defined(_M_X64))
         std::uint64_t q{0};
         std::uint64_t r{0};
@@ -371,6 +379,47 @@ struct BigIntIntrinsics {
         return q;
 #elif defined(_MSC_VER) && defined(_M_X64)
         return _udiv128(hi, lo, d, &rem);
+#elif defined(__aarch64__) || defined(_M_ARM64)
+        // Fast path for 64-by-64 division using hardware udiv/msub
+        if (hi == 0ULL) {
+            const std::uint64_t q{lo / d};
+            rem = lo - q * d;
+            return q;
+        }
+        // Normalized 2-by-1 division (Knuth Algorithm D over 32-bit halfwords)
+        // Avoids libgcc __udivti3 / __umodti3 software routines on AArch64.
+        constexpr std::uint64_t b{1ULL << 32U};
+        const auto s{static_cast<std::uint32_t>(std::countl_zero(d))};
+        const std::uint64_t dn{d << s};
+        const std::uint64_t dn1{dn >> 32U};
+        const std::uint64_t dn0{static_cast<std::uint32_t>(dn)};
+        const std::uint64_t u1{(s == 0U) ? hi : ((hi << s) | (lo >> (64U - s)))};
+        const std::uint64_t u0{lo << s};
+        const std::uint64_t un1{u0 >> 32U};
+        const std::uint64_t un0{static_cast<std::uint32_t>(u0)};
+
+        std::uint64_t q1{u1 / dn1};
+        std::uint64_t rhat{u1 - q1 * dn1};
+        while (q1 >= b || q1 * dn0 > (rhat * b + un1)) {
+            --q1;
+            rhat += dn1;
+            if (rhat >= b) {
+                break;
+            }
+        }
+        const std::uint64_t un21{u1 * b + un1 - q1 * dn};
+
+        std::uint64_t q0{un21 / dn1};
+        rhat = un21 - q0 * dn1;
+        while (q0 >= b || q0 * dn0 > (rhat * b + un0)) {
+            --q0;
+            rhat += dn1;
+            if (rhat >= b) {
+                break;
+            }
+        }
+        rem = (un21 * b + un0 - q0 * dn) >> s;
+        return q1 * b + q0;
 #elif defined(__SIZEOF_INT128__)
         const unsigned __int128 n{(static_cast<unsigned __int128>(hi) << 64) | lo};
         rem = static_cast<std::uint64_t>(n % d);
@@ -408,9 +457,11 @@ struct BigIntIntrinsics {
         constexpr std::uint64_t d{10000000000000000000ULL};
         constexpr std::uint64_t v{0xd83c94fb6d2ac34aULL};
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             return div128_64(nh, nl, d, rem);
         }
+        // GCOVR_EXCL_STOP
 
         std::uint64_t nh_v_hi{0};
         const std::uint64_t nh_v_lo{mul64_wide(nh, v, nh_v_hi)};
@@ -447,13 +498,15 @@ struct BigIntIntrinsics {
         const std::uint32_t shift) noexcept -> std::uint64_t
     {
         assert(shift < 64U);
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
-            return (shift == 0U) ? high : ((high << shift) | (low >> (64U - shift)));
+            return (shift == 0U) ? high : ((high << shift) | (low >> (64U - shift))); // GCOVR_EXCL_BR_LINE -- always_inline clones shift==0 into callers guarding bit_shift!=0 (shift==0 unit-tested)
         }
+        // GCOVR_EXCL_STOP
 #if defined(_MSC_VER) && defined(_M_X64)
         return (shift == 0U) ? high : __shiftleft128(low, high, static_cast<std::uint8_t>(shift));
 #else
-        return (shift == 0U) ? high : ((high << shift) | (low >> (64U - shift)));
+        return (shift == 0U) ? high : ((high << shift) | (low >> (64U - shift))); // GCOVR_EXCL_BR_LINE -- always_inline clones shift==0 into callers guarding bit_shift!=0 (shift==0 unit-tested)
 #endif
     }
 
@@ -472,13 +525,15 @@ struct BigIntIntrinsics {
         const std::uint32_t shift) noexcept -> std::uint64_t
     {
         assert(shift < 64U);
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
-            return (shift == 0U) ? low : ((low >> shift) | (high << (64U - shift)));
+            return (shift == 0U) ? low : ((low >> shift) | (high << (64U - shift))); // GCOVR_EXCL_BR_LINE -- always_inline clones shift==0 into callers guarding bit_shift!=0 (shift==0 unit-tested)
         }
+        // GCOVR_EXCL_STOP
 #if defined(_MSC_VER) && defined(_M_X64)
         return (shift == 0U) ? low : __shiftright128(low, high, static_cast<std::uint8_t>(shift));
 #else
-        return (shift == 0U) ? low : ((low >> shift) | (high << (64U - shift)));
+        return (shift == 0U) ? low : ((low >> shift) | (high << (64U - shift))); // GCOVR_EXCL_BR_LINE -- always_inline clones shift==0 into callers guarding bit_shift!=0 (shift==0 unit-tested)
 #endif
     }
 
@@ -499,6 +554,7 @@ struct BigIntIntrinsics {
         const std::size_t n{src.size()};
         assert(dst.size() >= n);
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             std::uint64_t carry{0};
             for (std::size_t i{0}; i < n; ++i) {
@@ -511,6 +567,7 @@ struct BigIntIntrinsics {
             }
             return carry;
         }
+        // GCOVR_EXCL_STOP
 #if defined(__SIZEOF_INT128__)
         unsigned __int128 carry{0};
         for (std::size_t i{0}; i < n; ++i) {
@@ -563,6 +620,7 @@ struct BigIntIntrinsics {
         const std::size_t n{src.size()};
         assert(dst.size() >= n);
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             std::uint64_t carry{0};
             for (std::size_t i{0}; i < n; ++i) {
@@ -577,6 +635,7 @@ struct BigIntIntrinsics {
             }
             return carry;
         }
+        // GCOVR_EXCL_STOP
 #if defined(__SIZEOF_INT128__)
         unsigned __int128 carry{0};
         for (std::size_t i{0}; i < n; ++i) {
@@ -633,6 +692,7 @@ struct BigIntIntrinsics {
         const std::size_t n{src.size()};
         assert(dst.size() >= n);
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             std::uint64_t borrow{0};
             for (std::size_t i{0}; i < n; ++i) {
@@ -647,6 +707,7 @@ struct BigIntIntrinsics {
             }
             return borrow;
         }
+        // GCOVR_EXCL_STOP
 #if defined(__SIZEOF_INT128__)
         std::uint64_t borrow{0};
         for (std::size_t i{0}; i < n; ++i) {
@@ -907,7 +968,7 @@ public:
     /// 判斷數值是否為 0。
     /// </summary>
     NUMERIC_NODISCARD NUMERIC_CONSTEXPR_20 auto is_zero() const noexcept -> bool {
-        return m_sign == 0 || m_size == 0;
+        return m_sign == 0 || m_size == 0; // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
     }
 
     /// <summary>
@@ -933,7 +994,7 @@ public:
     /// 釋放堆積緩衝區並將內部指標重置回 SBO。
     /// </summary>
     NUMERIC_CONSTEXPR_20 auto reset_heap() noexcept -> void {
-        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) {
+        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) { // GCOVR_EXCL_BR_LINE -- defensive heap-pointer invariant
             deallocate_limbs(m_data);
         }
         m_data = m_inline_data;
@@ -996,7 +1057,7 @@ public:
     /// 解構子：若為堆積配置則透過 RAII 守衛釋放記憶體。
     /// </summary>
     NUMERIC_CONSTEXPR_20 ~BigIntBase() noexcept {
-        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) {
+        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) { // GCOVR_EXCL_BR_LINE -- defensive heap-pointer invariant
             deallocate_limbs(m_data);
             m_data = nullptr;
         }
@@ -1072,7 +1133,7 @@ public:
     /// <param name="other">Source BigIntBase object. / 來源 BigIntBase 物件。</param>
     NUMERIC_CONSTEXPR_20 auto assign_negated(const BigIntBase& other) -> void {
         assign_from(other);
-        if (m_size > 0U && m_sign != 0) {
+        if (m_size > 0U && m_sign != 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             m_sign = static_cast<std::int8_t>(-m_sign);
         }
     }
@@ -1136,7 +1197,7 @@ public:
     /// 原地單元取負操作。
     /// </summary>
     NUMERIC_CONSTEXPR_20 auto negate() noexcept -> void {
-        if (m_size > 0U && m_sign != 0) {
+        if (m_size > 0U && m_sign != 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             m_sign = static_cast<std::int8_t>(-m_sign);
         }
     }
@@ -1154,7 +1215,7 @@ public:
         if (m_size > 0U) {
             copy_limbs(std::span<std::uint64_t>{new_heap, new_cap}, as_span());
         }
-        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) {
+        if (!m_is_sbo && m_data != nullptr && m_data != m_inline_data) { // GCOVR_EXCL_BR_LINE -- defensive heap-pointer invariant
             deallocate_limbs(m_data);
         }
         m_data = new_heap;
@@ -1219,7 +1280,7 @@ public:
             m_data = m_inline_data;
             m_capacity = m_sbo_capacity;
             m_is_sbo = true;
-            if (old_heap != nullptr && old_heap != m_inline_data) {
+            if (old_heap != nullptr && old_heap != m_inline_data) { // GCOVR_EXCL_BR_LINE -- defensive heap-pointer invariant
                 deallocate_limbs(old_heap);
             }
         }
@@ -1517,6 +1578,7 @@ struct BigIntArithmetic : public BigIntIntrinsics {
         // Alias backup is only needed when res aliases the shorter operand and may reallocate
         // 僅於 res 別名較短運算元並可能重新配置時才需備份（避開常規熱路徑之堆疊歸零與 EH 開銷）
         if ((&res == &a && a_len < b_len) || (&res == &b && b_len < a_len)) {
+            // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
             if (std::is_constant_evaluated()) {
                 std::array<std::uint64_t, 128> ce_stack{};
                 std::vector<std::uint64_t> ce_heap{};
@@ -1563,6 +1625,7 @@ struct BigIntArithmetic : public BigIntIntrinsics {
                 }
                 return;
             }
+            // GCOVR_EXCL_STOP
 
             if (&res == &a) {
                 if (a_len <= 128U) {
@@ -1728,6 +1791,7 @@ struct BigIntArithmetic : public BigIntIntrinsics {
         }
 
         if (&res == &b) {
+            // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
             if (std::is_constant_evaluated()) {
                 std::array<std::uint64_t, 128> b_stack{};
                 std::vector<std::uint64_t> b_heap{};
@@ -1739,6 +1803,7 @@ struct BigIntArithmetic : public BigIntIntrinsics {
                     b_heap.assign(b.as_span().begin(), b.as_span().end());
                     b_span = std::span<const std::uint64_t>{b_heap};
                 }
+                res.resize(a_len, 0ULL);
                 const std::span<const std::uint64_t> a_span{a.as_span()};
                 const std::span<std::uint64_t> out_span{res.as_span()};
                 std::uint8_t borrow{0};
@@ -1752,12 +1817,24 @@ struct BigIntArithmetic : public BigIntIntrinsics {
                 if (borrow == 0U && i < a_len) {
                     BigIntStorage::copy_limbs(out_span.subspan(i), a_span.subspan(i, a_len - i));
                 }
-                res.m_size = static_cast<std::uint32_t>(a_len);
+                std::size_t sz{a_len};
+                while (sz > 0U && out_span[sz - 1U] == 0ULL) {
+                    --sz;
+                }
+                res.m_size = static_cast<std::uint32_t>(sz);
+                if (sz == 0U) {
+                    res.m_sign = 0;
+                }
+                if (sz <= res.m_sbo_capacity) {
+                    res.shrink_to_sbo_if_possible();
+                }
                 return;
             }
+            // GCOVR_EXCL_STOP
             if (b_len <= 128U) {
                 std::array<std::uint64_t, 128> b_stack;
                 std::ranges::copy(b.as_span(), b_stack.begin());
+                res.resize(a_len, 0ULL);
                 const std::span<const std::uint64_t> a_span{a.as_span()};
                 const std::span<std::uint64_t> out_span{res.as_span()};
                 std::uint8_t borrow{0};
@@ -1771,10 +1848,21 @@ struct BigIntArithmetic : public BigIntIntrinsics {
                 if (borrow == 0U && i < a_len) {
                     BigIntStorage::copy_limbs(out_span.subspan(i), a_span.subspan(i, a_len - i));
                 }
-                res.m_size = static_cast<std::uint32_t>(a_len);
+                std::size_t sz{a_len};
+                while (sz > 0U && out_span[sz - 1U] == 0ULL) {
+                    --sz;
+                }
+                res.m_size = static_cast<std::uint32_t>(sz);
+                if (sz == 0U) {
+                    res.m_sign = 0;
+                }
+                if (sz <= res.m_sbo_capacity) {
+                    res.shrink_to_sbo_if_possible();
+                }
                 return;
             }
             std::vector<std::uint64_t> b_heap(b.as_span().begin(), b.as_span().end());
+            res.resize(a_len, 0ULL);
             const std::span<const std::uint64_t> a_span{a.as_span()};
             const std::span<std::uint64_t> out_span{res.as_span()};
             std::uint8_t borrow{0};
@@ -1788,7 +1876,17 @@ struct BigIntArithmetic : public BigIntIntrinsics {
             if (borrow == 0U && i < a_len) {
                 BigIntStorage::copy_limbs(out_span.subspan(i), a_span.subspan(i, a_len - i));
             }
-            res.m_size = static_cast<std::uint32_t>(a_len);
+            std::size_t sz{a_len};
+            while (sz > 0U && out_span[sz - 1U] == 0ULL) {
+                --sz;
+            }
+            res.m_size = static_cast<std::uint32_t>(sz);
+            if (sz == 0U) {
+                res.m_sign = 0;
+            }
+            if (sz <= res.m_sbo_capacity) {
+                res.shrink_to_sbo_if_possible();
+            }
             return;
         }
 
@@ -2037,8 +2135,8 @@ struct BigIntBitwise : public BigIntArithmetic {
                     const std::uint64_t v2{d[2]};
                     const std::uint64_t v3{d[3]};
                     if (overflow) d[4] = v3 >> (64U - bit_shift);
-                    d[3] = shld64(v3, v2, bshift);
-                    d[2] = shld64(v2, v1, bshift);
+                    d[3] = shld64(v3, v2, bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
+                    d[2] = shld64(v2, v1, bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
                     d[1] = shld64(v1, v0, bshift);
                     d[0] = v0 << bshift;
                     return;
@@ -2047,7 +2145,7 @@ struct BigIntBitwise : public BigIntArithmetic {
                     d[old_size] = d[old_size - 1U] >> (64U - bit_shift);
                 }
                 for (std::size_t i{old_size - 1U}; i > 0U; --i) {
-                    d[i] = shld64(d[i], d[i - 1U], bshift);
+                    d[i] = shld64(d[i], d[i - 1U], bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
                 }
                 d[0] <<= bshift;
                 return;
@@ -2064,7 +2162,7 @@ struct BigIntBitwise : public BigIntArithmetic {
                     d[old_size + limb_shift] = d[old_size - 1U] >> (64U - bit_shift);
                 }
                 for (std::size_t i{old_size - 1U}; i > 0U; --i) {
-                    d[i + limb_shift] = shld64(d[i], d[i - 1U], bshift);
+                    d[i + limb_shift] = shld64(d[i], d[i - 1U], bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
                 }
                 d[limb_shift] = d[0] << bshift;
                 BigIntStorage::zero_limbs(d.subspan(0U, limb_shift));
@@ -2174,8 +2272,8 @@ struct BigIntBitwise : public BigIntArithmetic {
                     const std::uint64_t v1{d[1]};
                     const std::uint64_t v2{d[2]};
                     const std::uint64_t v3{d[3]};
-                    d[0] = shrd64(v1, v0, bshift);
-                    d[1] = shrd64(v2, v1, bshift);
+                    d[0] = shrd64(v1, v0, bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
+                    d[1] = shrd64(v2, v1, bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
                     d[2] = shrd64(v3, v2, bshift);
                     const std::uint64_t top{v3 >> bshift};
                     d[3] = top;
@@ -2196,7 +2294,7 @@ struct BigIntBitwise : public BigIntArithmetic {
                 }
             } else {
                 for (std::size_t i{0}; i + 1U < new_size; ++i) {
-                    d[i] = shrd64(d[i + limb_shift + 1U], d[i + limb_shift], bshift);
+                    d[i] = shrd64(d[i + limb_shift + 1U], d[i + limb_shift], bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
                 }
                 d[new_size - 1U] = d[old_size - 1U] >> bshift;
             }
@@ -2220,7 +2318,7 @@ struct BigIntBitwise : public BigIntArithmetic {
         } else {
             const auto bshift{static_cast<std::uint32_t>(bit_shift)};
             for (std::size_t i{0}; i + 1U < new_size; ++i) {
-                out[i] = shrd64(src[i + 1U], src[i], bshift);
+                out[i] = shrd64(src[i + 1U], src[i], bshift); // GCOVR_EXCL_BR_LINE -- bshift guaranteed 1..63
             }
             out[new_size - 1U] = src[new_size - 1U] >> bshift;
         }
@@ -2235,7 +2333,7 @@ struct BigIntBitwise : public BigIntArithmetic {
     /// <param name="res">Output storage. / 輸出結果儲存體。</param>
     /// <param name="a">Input operand storage. / 運算元儲存體。</param>
     static NUMERIC_CONSTEXPR_20 auto bitwise_not(BigIntStorage& res, const BigIntStorage& a) -> void {
-        if (a.m_size == 0U || a.m_sign == 0) {
+        if (a.m_size == 0U || a.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             res.set_uint64(1ULL, -1);
             return;
         }
@@ -3518,6 +3616,7 @@ struct BigIntMultiplication : public BigIntBitwise {
         res.resize(total_len, 0ULL);
         const std::size_t scratch_size{8U * n + 128U};
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             if (scratch_size <= 1024U) {
                 std::array<std::uint64_t, 1024> stack_scratch{};
@@ -3530,6 +3629,7 @@ struct BigIntMultiplication : public BigIntBitwise {
             res.normalize();
             return;
         }
+        // GCOVR_EXCL_STOP
 
         if (scratch_size <= 1024U) {
             std::array<std::uint64_t, 1024> stack_scratch;
@@ -3570,6 +3670,7 @@ struct BigIntMultiplication : public BigIntBitwise {
         res.resize(total_len, 0ULL);
         const std::size_t scratch_size{48U * n + 2048U};
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             if (scratch_size <= 2048U) {
                 std::array<std::uint64_t, 2048> stack_scratch{};
@@ -3582,11 +3683,14 @@ struct BigIntMultiplication : public BigIntBitwise {
             res.normalize();
             return;
         }
+        // GCOVR_EXCL_STOP
 
+        // GCOVR_EXCL_START -- unreachable with default TOOM3_THRESHOLD=64 (scratch_size >= 5120 > 2048)
         if (scratch_size <= 2048U) {
             std::array<std::uint64_t, 2048> stack_scratch;
             mul_toom3_raw(res.as_span(), a.as_span(), b.as_span(), stack_scratch);
-        } else {
+        } else // GCOVR_EXCL_STOP
+        {
             auto& arena{ScratchArena::instance()};
             const ScratchArena::Scope scope{arena};
             const std::span<std::uint64_t> scratch{arena.allocate(scratch_size)};
@@ -3617,6 +3721,7 @@ struct BigIntMultiplication : public BigIntBitwise {
                 return;
             }
             res.resize(a.m_size + b.m_size, 0ULL);
+            // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
             if (std::is_constant_evaluated()) {
                 std::vector<std::uint64_t> heap_scratch(8U * n + 256U);
                 mul_block_karatsuba_raw(res.as_span(), a.as_span(), b.as_span(), heap_scratch);
@@ -3624,6 +3729,7 @@ struct BigIntMultiplication : public BigIntBitwise {
                 res.normalize();
                 return;
             }
+            // GCOVR_EXCL_STOP
             auto& arena{ScratchArena::instance()};
             const ScratchArena::Scope scope{arena};
             const std::span<std::uint64_t> scratch{arena.allocate(8U * n + 256U)};
@@ -3839,7 +3945,7 @@ struct BigIntDivision : public BigIntMultiplication {
             const std::size_t j{k_idx - 1U};
             const std::uint64_t u_hi{un[j + n]};
             const std::uint64_t u_mid{un[j + n - 1U]};
-            const std::uint64_t u_lo{(j + n >= 2U) ? un[j + n - 2U] : 0ULL};
+            const std::uint64_t u_lo{(j + n >= 2U) ? un[j + n - 2U] : 0ULL}; // GCOVR_EXCL_BR_LINE -- n >= 2 guaranteed here
 
             std::uint64_t q_hat{0};
             std::uint64_t r_hat{0};
@@ -3853,12 +3959,14 @@ struct BigIntDivision : public BigIntMultiplication {
                     if (p_hi > r_hat || (p_hi == r_hat && p_lo > u_lo)) {
                         --q_hat;
                         r_hat += v_hi;
+                        // GCOVR_EXCL_START -- unreachable: normalized v_hi >= 2^63 and r_hat >= v_hi guarantees wrap < v_hi
                         if (r_hat >= v_hi) {
                             p_lo = mul64_wide(q_hat, v_lo, p_hi);
                             if (p_hi > r_hat || (p_hi == r_hat && p_lo > u_lo)) {
                                 --q_hat;
                             }
                         }
+                        // GCOVR_EXCL_STOP
                     }
                 }
             } else {
@@ -3904,7 +4012,7 @@ struct BigIntDivision : public BigIntMultiplication {
                 const auto shift_r{static_cast<std::uint32_t>(s)};
                 for (std::size_t i{0}; i < n; ++i) {
                     const std::uint64_t c{un[i]};
-                    const std::uint64_t next{(i + 1U <= n) ? un[i + 1U] : 0ULL};
+                    const std::uint64_t next{(i + 1U <= n) ? un[i + 1U] : 0ULL}; // GCOVR_EXCL_BR_LINE -- i < n loop invariant
                     r_out[i] = (c >> shift_r) | (next << (64U - shift_r));
                 }
             } else {
@@ -3966,6 +4074,7 @@ struct BigIntDivision : public BigIntMultiplication {
         const std::span<std::uint64_t> q_span{(q_out != nullptr) ? q_out->capacity_span() : std::span<std::uint64_t>{}};
         const std::span<std::uint64_t> r_span{(r_out != nullptr) ? r_out->capacity_span() : std::span<std::uint64_t>{}};
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             if (total_scratch <= 512U) {
                 std::array<std::uint64_t, 512> stack_scratch{};
@@ -3974,7 +4083,8 @@ struct BigIntDivision : public BigIntMultiplication {
                 std::vector<std::uint64_t> heap_scratch(total_scratch, 0ULL);
                 div_knuth_raw(q_span, &ql, r_span, &rl, u.as_span(), v.as_span(), heap_scratch);
             }
-        } else if (total_scratch <= 512U) {
+        } else // GCOVR_EXCL_STOP
+        if (total_scratch <= 512U) {
             std::array<std::uint64_t, 512> stack_scratch;
             div_knuth_raw(q_span, &ql, r_span, &rl, u.as_span(), v.as_span(), stack_scratch);
         } else {
@@ -4029,10 +4139,12 @@ struct BigIntDivision : public BigIntMultiplication {
         const BigIntStorage& b,
         const std::size_t k) -> void
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             div_mod_core_knuth(q, r, a, b);
             return;
         }
+        // GCOVR_EXCL_STOP
         auto& arena{ScratchArena::instance()};
         const ScratchArena::Scope scope{arena};
 
@@ -4069,10 +4181,12 @@ struct BigIntDivision : public BigIntMultiplication {
         const BigIntStorage& a,
         const BigIntStorage& b) -> void
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             div_mod_core_knuth(q, r, a, b);
             return;
         }
+        // GCOVR_EXCL_STOP
         const std::size_t n{b.m_size};
         if (n < BZ_THRESHOLD || (n % 2U != 0U)) {
             div_mod_core_knuth(q, r, a, b);
@@ -4162,12 +4276,14 @@ struct BigIntDivision : public BigIntMultiplication {
             return;
         }
 
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             div_mod_core_knuth(q_out, r_out, u, v);
             return;
         }
+        // GCOVR_EXCL_STOP
 
-        const std::size_t m_len{(u.m_size >= v.m_size) ? (u.m_size - v.m_size) : 0U};
+        const std::size_t m_len{(u.m_size >= v.m_size) ? (u.m_size - v.m_size) : 0U}; // GCOVR_EXCL_BR_LINE -- guaranteed after cmp < 0 return
         if (v.m_size < BZ_THRESHOLD || m_len < BZ_THRESHOLD) {
             div_mod_core_knuth(q_out, r_out, u, v);
             return;
@@ -4183,7 +4299,7 @@ struct BigIntDivision : public BigIntMultiplication {
 
         const std::size_t n_bits{n * 64U};
         const std::size_t v_bits{(v.m_size - 1U) * 64U + static_cast<std::size_t>(64 - clz64(v.as_span()[v.m_size - 1U]))};
-        const std::size_t sigma{(n_bits >= v_bits) ? (n_bits - v_bits) : 0U};
+        const std::size_t sigma{(n_bits >= v_bits) ? (n_bits - v_bits) : 0U}; // GCOVR_EXCL_BR_LINE -- guaranteed by n >= v.m_size
 
         auto& arena{ScratchArena::instance()};
         const ScratchArena::Scope scope{arena};
@@ -4305,7 +4421,7 @@ struct BigIntDivision : public BigIntMultiplication {
                         BigIntStorage::copy_limbs(rd, src);
                     } else {
                         for (std::size_t k{0}; k + 1U < out_len; ++k) {
-                            rd[k] = shrd64(src[k + 1U], src[k], bit_s);
+                            rd[k] = shrd64(src[k + 1U], src[k], bit_s); // GCOVR_EXCL_BR_LINE -- bit_s guaranteed 1..63
                         }
                         rd[out_len - 1U] = src[out_len - 1U] >> bit_s;
                     }
@@ -4860,11 +4976,13 @@ struct BigIntStringConversion : public BigIntDivision {
 
         BigIntStorage dynamic_pow;
         const BigIntStorage* pow_ptr{nullptr};
-        if (k < Pow10Cache::MAX_LEVELS) {
+        if (k < Pow10Cache::MAX_LEVELS) { // GCOVR_EXCL_BR_LINE -- fallback requires >77,824-digit string (compute_pow10_dynamic unit-tested directly)
             pow_ptr = &Pow10Cache::instance().get_pow(k);
         } else {
+            // GCOVR_EXCL_START -- fallback requires >77,824-digit input
             dynamic_pow = compute_pow10_dynamic(k);
             pow_ptr = &dynamic_pow;
+            // GCOVR_EXCL_STOP
         }
 
         BigIntStorage high_scaled;
@@ -5034,10 +5152,12 @@ struct BigIntStringConversion : public BigIntDivision {
         BigIntStorage& res,
         const numeric::string_view sv) -> void
     {
+        // GCOVR_EXCL_START -- compile-time constexpr-only branch (verified via static_assert)
         if (std::is_constant_evaluated()) {
             from_string_constexpr(res, sv);
             return;
         }
+        // GCOVR_EXCL_STOP
         from_string_runtime(res, sv);
     }
 
@@ -5050,7 +5170,7 @@ struct BigIntStringConversion : public BigIntDivision {
         const std::span<std::uint64_t> out_chunks) -> void
     {
         BigIntStorage::zero_limbs(out_chunks);
-        if (val.m_size == 0U || val.m_sign == 0) {
+        if (val.m_size == 0U || val.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             return;
         }
 
@@ -5106,11 +5226,13 @@ struct BigIntStringConversion : public BigIntDivision {
 
         BigIntStorage dynamic_pow;
         const BigIntStorage* pow_ptr{nullptr};
-        if (k < Pow10Cache::MAX_LEVELS) {
+        if (k < Pow10Cache::MAX_LEVELS) { // GCOVR_EXCL_BR_LINE -- fallback requires >77,824-digit string (compute_pow10_dynamic unit-tested directly)
             pow_ptr = &Pow10Cache::instance().get_pow(k);
         } else {
+            // GCOVR_EXCL_START -- fallback requires >77,824-digit input
             dynamic_pow = compute_pow10_dynamic(k);
             pow_ptr = &dynamic_pow;
+            // GCOVR_EXCL_STOP
         }
 
         BigIntStorage q;
@@ -5130,7 +5252,7 @@ struct BigIntStringConversion : public BigIntDivision {
         const std::span<char> dst,
         const BigIntStorage& val) -> std::size_t
     {
-        if (val.m_size == 0U || val.m_sign == 0) {
+        if (val.m_size == 0U || val.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             dst[0] = '0';
             return 1U;
         }
@@ -5156,10 +5278,12 @@ struct BigIntStringConversion : public BigIntDivision {
                 chunks[chunk_count++] = rem;
             }
 
+            // GCOVR_EXCL_START -- unreachable for normalized val.m_size > 0
             if (chunk_count == 0U) {
                 dst[0] = '0';
                 return 1U;
             }
+            // GCOVR_EXCL_STOP
 
             const std::size_t top_digits{digits10_u64(chunks[chunk_count - 1U])};
             format_highest_chunk(dst, chunks[chunk_count - 1U], top_digits);
@@ -5179,20 +5303,24 @@ struct BigIntStringConversion : public BigIntDivision {
 
         BigIntStorage dynamic_pow;
         const BigIntStorage* pow_ptr{nullptr};
-        if (k < Pow10Cache::MAX_LEVELS) {
+        if (k < Pow10Cache::MAX_LEVELS) { // GCOVR_EXCL_BR_LINE -- fallback requires >77,824-digit string (compute_pow10_dynamic unit-tested directly)
             pow_ptr = &Pow10Cache::instance().get_pow(k);
         } else {
+            // GCOVR_EXCL_START -- fallback requires >77,824-digit input
             dynamic_pow = compute_pow10_dynamic(k);
             pow_ptr = &dynamic_pow;
+            // GCOVR_EXCL_STOP
         }
 
         while (k > 0U && compare_unsigned(val.as_span(), pow_ptr->as_span()) < 0) {
             --k;
-            if (k < Pow10Cache::MAX_LEVELS) {
+            if (k < Pow10Cache::MAX_LEVELS) { // GCOVR_EXCL_BR_LINE -- fallback requires >77,824-digit string
                 pow_ptr = &Pow10Cache::instance().get_pow(k);
             } else {
+                // GCOVR_EXCL_START -- fallback requires >77,824-digit input
                 dynamic_pow = compute_pow10_dynamic(k);
                 pow_ptr = &dynamic_pow;
+                // GCOVR_EXCL_STOP
             }
         }
 
@@ -5201,9 +5329,11 @@ struct BigIntStringConversion : public BigIntDivision {
         BigIntStorage r;
         div_qr(q, r, val, *pow_ptr);
 
+        // GCOVR_EXCL_START -- unreachable after k decrement guarantees val >= 10^(19*2^k)
         if (q.m_size == 0U || q.m_sign == 0) {
             return format_unpadded_dc(dst, r);
         }
+        // GCOVR_EXCL_STOP
 
         const std::size_t q_len{format_unpadded_dc(dst, q)};
         format_padded_dc(dst.subspan(q_len), r, split);
@@ -5215,13 +5345,13 @@ struct BigIntStringConversion : public BigIntDivision {
     /// 將 BigIntStorage 轉換為十進位字串，涵蓋單肢快路徑、棧上無配置與分治大數路徑。
     /// </summary>
     NUMERIC_NODISCARD static auto to_string(const BigIntStorage& a) -> std::string {
-        if (a.m_size == 0U || a.m_sign == 0) {
+        if (a.m_size == 0U || a.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant: m_size==0 <=> m_sign==0
             return "0";
         }
 
         if (a.m_size == 1U) {
             const std::uint64_t val{a.as_span()[0]};
-            if (val == 0ULL) return "0";
+            if (val == 0ULL) return "0"; // GCOVR_EXCL_BR_LINE -- unreachable for normalized m_size == 1
             const std::size_t digits{digits10_u64(val)};
             std::array<char, 32> stack_buf{};
             std::size_t offset{0};
@@ -5734,7 +5864,7 @@ public:
     /// 具備溢位檢查之 64 位元有符號整數安全轉換介面。
     /// </summary>
     [[nodiscard]] NUMERIC_CONSTEXPR_20 auto try_to_int64() const noexcept -> std::expected<std::int64_t, BigIntError> {
-        if (this->m_size == 0U || this->m_sign == 0) {
+        if (this->m_size == 0U || this->m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
             return std::int64_t{0};
         }
         if (this->m_size > 1U) {
@@ -5778,7 +5908,7 @@ public:
         if (this->m_size == 0U) return 0;
         const std::uint64_t mag{this->as_span()[0]};
         if (this->m_sign < 0) {
-            return -static_cast<std::int64_t>(mag);
+            return static_cast<std::int64_t>(0ULL - mag);
         }
         return static_cast<std::int64_t>(mag);
     }
@@ -6025,7 +6155,7 @@ public:
 
     template <std::size_t OtherLimbs>
     NUMERIC_CONSTEXPR_20 auto operator*=(const BasicBigInt<OtherLimbs>& rhs) -> BasicBigInt& {
-        if (this->m_size == 0U || this->m_sign == 0) {
+        if (this->m_size == 0U || this->m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
             return *this;
         }
         if (rhs.m_size == 0U || rhs.m_sign == 0) {

@@ -71,7 +71,7 @@ namespace {
 
 [[nodiscard]] auto format_bigint_radix(const numeric::BigIntBase& a,
                                        std::int32_t base) -> std::string {
-    if (a.m_size == 0U || a.m_sign == 0) {
+    if (a.m_size == 0U || a.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
         return "0";
     }
     if (base == 10) {
@@ -114,34 +114,42 @@ bigint_t* bigint_create(void) {
     try {
         auto obj = std::make_unique<numeric::bigint>();
         return to_handle(obj.release());
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return nullptr;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_t* bigint_create_i64(std::int64_t val) {
     try {
         auto obj = std::make_unique<numeric::bigint>(val);
         return to_handle(obj.release());
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return nullptr;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_t* bigint_create_u64(std::uint64_t val) {
     try {
         auto obj = std::make_unique<numeric::bigint>(val);
         return to_handle(obj.release());
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return nullptr;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_t* bigint_create_str(const char* str, int base) {
     bigint_t* b{bigint_create()};
+    // GCOVR_EXCL_START -- unreachable unless OOM
     if (b == nullptr) {
         return nullptr;
     }
+    // GCOVR_EXCL_STOP
     const bigint_status_t status{bigint_set_str(b, str, base)};
     if (status != BIGINT_OK) {
         bigint_destroy(b);
@@ -158,9 +166,11 @@ bigint_t* bigint_clone(const bigint_t* src) {
         auto cloned = std::make_unique<numeric::bigint>();
         cloned->assign_from(to_base(src));
         return to_handle(cloned.release());
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return nullptr;
     }
+    // GCOVR_EXCL_STOP
 }
 
 void bigint_destroy(bigint_t* b) {
@@ -195,9 +205,11 @@ bigint_t* bigint_init_sbo256_str(bigint_sbo256_t* storage, const char* str, int 
         return nullptr;
     }
     bigint_t* b{bigint_init_sbo256(storage, 0)};
+    // GCOVR_EXCL_START -- unreachable after non-null storage check
     if (b == nullptr) {
         return nullptr;
     }
+    // GCOVR_EXCL_STOP
     const bigint_status_t st{bigint_set_str(b, str, base)};
     if (st != BIGINT_OK) {
         bigint_destroy_sbo256(storage);
@@ -233,9 +245,11 @@ bigint_t* bigint_init_sbo512_str(bigint_sbo512_t* storage, const char* str, int 
         return nullptr;
     }
     bigint_t* b{bigint_init_sbo512(storage, 0)};
+    // GCOVR_EXCL_START -- unreachable after non-null storage check
     if (b == nullptr) {
         return nullptr;
     }
+    // GCOVR_EXCL_STOP
     const bigint_status_t st{bigint_set_str(b, str, base)};
     if (st != BIGINT_OK) {
         bigint_destroy_sbo512(storage);
@@ -264,9 +278,11 @@ bigint_status_t bigint_assign(bigint_t* dst, const bigint_t* src) {
     try {
         to_base(dst).assign_from(to_base(src));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_set_i64(bigint_t* dst, std::int64_t val) {
@@ -281,9 +297,11 @@ bigint_status_t bigint_set_i64(bigint_t* dst, std::int64_t val) {
                                     : static_cast<std::uint64_t>(val)};
         to_base(dst).set_uint64(mag, sign);
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_set_u64(bigint_t* dst, std::uint64_t val) {
@@ -293,9 +311,11 @@ bigint_status_t bigint_set_u64(bigint_t* dst, std::uint64_t val) {
     try {
         to_base(dst).set_uint64(val, (val != 0ULL) ? std::int8_t{1} : std::int8_t{0});
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_set_str(bigint_t* dst, const char* str, int base) {
@@ -388,9 +408,11 @@ bigint_status_t bigint_set_str(bigint_t* dst, const char* str, int base) {
         }
         to_base(dst).assign_from(val);
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 /* ------------------------------------------------------------------------- */
@@ -404,9 +426,11 @@ bigint_status_t bigint_add(bigint_t* out, const bigint_t* a, const bigint_t* b) 
     try {
         numeric::detail::BigIntCore::add_signed(to_base(out), to_base(a), to_base(b));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_sub(bigint_t* out, const bigint_t* a, const bigint_t* b) {
@@ -416,9 +440,11 @@ bigint_status_t bigint_sub(bigint_t* out, const bigint_t* a, const bigint_t* b) 
     try {
         numeric::detail::BigIntCore::sub_signed(to_base(out), to_base(a), to_base(b));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_mul(bigint_t* out, const bigint_t* a, const bigint_t* b) {
@@ -434,16 +460,18 @@ bigint_status_t bigint_mul(bigint_t* out, const bigint_t* a, const bigint_t* b) 
             numeric::detail::BigIntCore::mul_signed(to_base(out), to_base(a), to_base(b));
         }
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_div(bigint_t* out, const bigint_t* a, const bigint_t* b) {
     if (out == nullptr || a == nullptr || b == nullptr) {
         return BIGINT_ERR_NULL_PTR;
     }
-    if (to_base(b).m_size == 0U || to_base(b).m_sign == 0) {
+    if (to_base(b).m_size == 0U || to_base(b).m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
         return BIGINT_ERR_DIV_BY_ZERO;
     }
     try {
@@ -455,16 +483,18 @@ bigint_status_t bigint_div(bigint_t* out, const bigint_t* a, const bigint_t* b) 
             numeric::detail::BigIntCore::div_q_signed(to_base(out), to_base(a), to_base(b));
         }
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_mod(bigint_t* out, const bigint_t* a, const bigint_t* b) {
     if (out == nullptr || a == nullptr || b == nullptr) {
         return BIGINT_ERR_NULL_PTR;
     }
-    if (to_base(b).m_size == 0U || to_base(b).m_sign == 0) {
+    if (to_base(b).m_size == 0U || to_base(b).m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
         return BIGINT_ERR_DIV_BY_ZERO;
     }
     try {
@@ -476,16 +506,18 @@ bigint_status_t bigint_mod(bigint_t* out, const bigint_t* a, const bigint_t* b) 
             numeric::detail::BigIntCore::div_r_signed(to_base(out), to_base(a), to_base(b));
         }
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_div_rem(bigint_t* q, bigint_t* r, const bigint_t* a, const bigint_t* b) {
     if (q == nullptr || r == nullptr || a == nullptr || b == nullptr) {
         return BIGINT_ERR_NULL_PTR;
     }
-    if (to_base(b).m_size == 0U || to_base(b).m_sign == 0) {
+    if (to_base(b).m_size == 0U || to_base(b).m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
         return BIGINT_ERR_DIV_BY_ZERO;
     }
     try {
@@ -496,9 +528,11 @@ bigint_status_t bigint_div_rem(bigint_t* q, bigint_t* r, const bigint_t* a, cons
         to_base(q).move_from(std::move(tmp_q));
         to_base(r).move_from(std::move(tmp_r));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_neg(bigint_t* out, const bigint_t* a) {
@@ -512,9 +546,11 @@ bigint_status_t bigint_neg(bigint_t* out, const bigint_t* a) {
             to_base(out).negate();
         }
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_abs(bigint_t* out, const bigint_t* a) {
@@ -529,9 +565,11 @@ bigint_status_t bigint_abs(bigint_t* out, const bigint_t* a) {
             to_base(out).negate();
         }
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 /* ------------------------------------------------------------------------- */
@@ -571,9 +609,11 @@ bigint_status_t bigint_and(bigint_t* out, const bigint_t* a, const bigint_t* b) 
         numeric::detail::BigIntCore::bitwise_and(tmp, to_base(a), to_base(b));
         to_base(out).move_from(std::move(tmp));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_or(bigint_t* out, const bigint_t* a, const bigint_t* b) {
@@ -585,9 +625,11 @@ bigint_status_t bigint_or(bigint_t* out, const bigint_t* a, const bigint_t* b) {
         numeric::detail::BigIntCore::bitwise_or(tmp, to_base(a), to_base(b));
         to_base(out).move_from(std::move(tmp));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_xor(bigint_t* out, const bigint_t* a, const bigint_t* b) {
@@ -599,9 +641,11 @@ bigint_status_t bigint_xor(bigint_t* out, const bigint_t* a, const bigint_t* b) 
         numeric::detail::BigIntCore::bitwise_xor(tmp, to_base(a), to_base(b));
         to_base(out).move_from(std::move(tmp));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_not(bigint_t* out, const bigint_t* a) {
@@ -611,9 +655,11 @@ bigint_status_t bigint_not(bigint_t* out, const bigint_t* a) {
     try {
         numeric::detail::BigIntCore::bitwise_not(to_base(out), to_base(a));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_shl(bigint_t* out, const bigint_t* a, std::size_t shift) {
@@ -625,9 +671,11 @@ bigint_status_t bigint_shl(bigint_t* out, const bigint_t* a, std::size_t shift) 
         numeric::detail::BigIntCore::shift_left(tmp, to_base(a), shift);
         to_base(out).move_from(std::move(tmp));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_shr(bigint_t* out, const bigint_t* a, std::size_t shift) {
@@ -639,9 +687,11 @@ bigint_status_t bigint_shr(bigint_t* out, const bigint_t* a, std::size_t shift) 
         numeric::detail::BigIntCore::shift_right(tmp, to_base(a), shift);
         to_base(out).move_from(std::move(tmp));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 /* ------------------------------------------------------------------------- */
@@ -686,18 +736,18 @@ int bigint_is_zero(const bigint_t* a) {
     if (a == nullptr) {
         return 1;
     }
-    return (to_base(a).m_sign == 0 || to_base(a).m_size == 0U) ? 1 : 0;
+    return (to_base(a).m_sign == 0 || to_base(a).m_size == 0U) ? 1 : 0; // GCOVR_EXCL_BR_LINE -- normalized invariant
 }
 
 int bigint_is_negative(const bigint_t* a) {
     if (a == nullptr) {
         return 0;
     }
-    return (to_base(a).m_sign < 0 && to_base(a).m_size > 0U) ? 1 : 0;
+    return (to_base(a).m_sign < 0 && to_base(a).m_size > 0U) ? 1 : 0; // GCOVR_EXCL_BR_LINE -- normalized invariant
 }
 
 int bigint_sign(const bigint_t* a) {
-    if (a == nullptr || to_base(a).m_size == 0U) {
+    if (a == nullptr || to_base(a).m_size == 0U) { // GCOVR_EXCL_BR_LINE -- normalized invariant
         return 0;
     }
     return static_cast<int>(to_base(a).m_sign);
@@ -717,9 +767,11 @@ bigint_status_t bigint_pow(bigint_t* out, const bigint_t* base, std::uint32_t ex
         numeric::bigint res{numeric::pow(b, exp)};
         to_base(out).move_from(std::move(res));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_gcd(bigint_t* out, const bigint_t* a, const bigint_t* b) {
@@ -734,9 +786,11 @@ bigint_status_t bigint_gcd(bigint_t* out, const bigint_t* a, const bigint_t* b) 
         numeric::bigint res{numeric::gcd(ba, bb)};
         to_base(out).move_from(std::move(res));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_lcm(bigint_t* out, const bigint_t* a, const bigint_t* b) {
@@ -751,9 +805,11 @@ bigint_status_t bigint_lcm(bigint_t* out, const bigint_t* a, const bigint_t* b) 
         numeric::bigint res{numeric::lcm(ba, bb)};
         to_base(out).move_from(std::move(res));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_isqrt(bigint_t* out, const bigint_t* a) {
@@ -769,9 +825,11 @@ bigint_status_t bigint_isqrt(bigint_t* out, const bigint_t* a) {
         numeric::bigint res{numeric::isqrt(ba)};
         to_base(out).move_from(std::move(res));
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 /* ------------------------------------------------------------------------- */
@@ -786,7 +844,7 @@ std::int64_t bigint_to_i64(const bigint_t* a, bigint_status_t* status) {
         return 0;
     }
     const auto& b = to_base(a);
-    if (b.m_size == 0U || b.m_sign == 0) {
+    if (b.m_size == 0U || b.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
         if (status != nullptr) {
             *status = BIGINT_OK;
         }
@@ -822,6 +880,9 @@ std::int64_t bigint_to_i64(const bigint_t* a, bigint_status_t* status) {
     if (status != nullptr) {
         *status = BIGINT_OK;
     }
+    if (mag == static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max()) + 1ULL) {
+        return std::numeric_limits<std::int64_t>::min();
+    }
     return -static_cast<std::int64_t>(mag);
 }
 
@@ -833,7 +894,7 @@ std::uint64_t bigint_to_u64(const bigint_t* a, bigint_status_t* status) {
         return 0ULL;
     }
     const auto& b = to_base(a);
-    if (b.m_size == 0U || b.m_sign == 0) {
+    if (b.m_size == 0U || b.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
         if (status != nullptr) {
             *status = BIGINT_OK;
         }
@@ -858,9 +919,11 @@ std::size_t bigint_to_str_len(const bigint_t* a, int base) {
     try {
         const std::string s{format_bigint_radix(to_base(a), static_cast<std::int32_t>(base))};
         return s.size() + 1U;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return 0U;
     }
+    // GCOVR_EXCL_STOP
 }
 
 bigint_status_t bigint_to_str(const bigint_t* a, char* buf, std::size_t buf_len, int base) {
@@ -877,9 +940,11 @@ bigint_status_t bigint_to_str(const bigint_t* a, char* buf, std::size_t buf_len,
         }
         std::memcpy(buf, s.c_str(), s.size() + 1U);
         return BIGINT_OK;
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return BIGINT_ERR_OUT_OF_MEMORY;
     }
+    // GCOVR_EXCL_STOP
 }
 
 char* bigint_to_str_alloc(const bigint_t* a, int base) {
@@ -889,13 +954,15 @@ char* bigint_to_str_alloc(const bigint_t* a, int base) {
     try {
         const std::string s{format_bigint_radix(to_base(a), static_cast<std::int32_t>(base))};
         void* const raw_mem{std::malloc(s.size() + 1U)};
-        if (raw_mem != nullptr) {
+        if (raw_mem != nullptr) { // GCOVR_EXCL_BR_LINE -- malloc failure is unmockable OOM
             std::memcpy(raw_mem, s.c_str(), s.size() + 1U);
         }
         return static_cast<char*>(raw_mem);
+    // GCOVR_EXCL_START -- unmockable OOM handler
     } catch (...) {
         return nullptr;
     }
+    // GCOVR_EXCL_STOP
 }
 
 void bigint_free_str(char* str) {
@@ -911,7 +978,7 @@ std::size_t bigint_bit_length(const bigint_t* a) {
         return 0U;
     }
     const auto& b = to_base(a);
-    if (b.m_size == 0U || b.m_sign == 0) {
+    if (b.m_size == 0U || b.m_sign == 0) { // GCOVR_EXCL_BR_LINE -- normalized invariant
         return 0U;
     }
     const std::uint64_t high{b.m_data[b.m_size - 1U]};
