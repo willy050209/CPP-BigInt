@@ -1,0 +1,2705 @@
+{
+  "target": "C++ GMP",
+  "metrics": [
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Add",
+      "iterations": 25000,
+      "total_ns": 991904,
+      "ns_per_op": 39.6762,
+      "ops_per_sec": 2.52041e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Add_InPlace",
+      "iterations": 25000,
+      "total_ns": 304260,
+      "ns_per_op": 12.1704,
+      "ops_per_sec": 8.21666e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Sub",
+      "iterations": 25000,
+      "total_ns": 977330,
+      "ns_per_op": 39.0932,
+      "ops_per_sec": 2.55799e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Sub_InPlace",
+      "iterations": 25000,
+      "total_ns": 311516,
+      "ns_per_op": 12.4606,
+      "ops_per_sec": 8.02527e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Mul",
+      "iterations": 25000,
+      "total_ns": 939108,
+      "ns_per_op": 37.5643,
+      "ops_per_sec": 2.6621e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Mul_InPlace",
+      "iterations": 25000,
+      "total_ns": 293575,
+      "ns_per_op": 11.743,
+      "ops_per_sec": 8.51571e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Div",
+      "iterations": 25000,
+      "total_ns": 1.6704e+06,
+      "ns_per_op": 66.8161,
+      "ops_per_sec": 1.49665e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Div_InPlace",
+      "iterations": 25000,
+      "total_ns": 1.1124e+06,
+      "ns_per_op": 44.4961,
+      "ops_per_sec": 2.24739e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Mod",
+      "iterations": 25000,
+      "total_ns": 1.66379e+06,
+      "ns_per_op": 66.5516,
+      "ops_per_sec": 1.50259e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Mod_InPlace",
+      "iterations": 25000,
+      "total_ns": 1.1364e+06,
+      "ns_per_op": 45.456,
+      "ops_per_sec": 2.19993e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "And",
+      "iterations": 25000,
+      "total_ns": 959126,
+      "ns_per_op": 38.365,
+      "ops_per_sec": 2.60654e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "And_InPlace",
+      "iterations": 25000,
+      "total_ns": 274777,
+      "ns_per_op": 10.9911,
+      "ops_per_sec": 9.09829e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Or",
+      "iterations": 25000,
+      "total_ns": 1.03655e+06,
+      "ns_per_op": 41.4621,
+      "ops_per_sec": 2.41184e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Or_InPlace",
+      "iterations": 25000,
+      "total_ns": 249537,
+      "ns_per_op": 9.98148,
+      "ops_per_sec": 1.00186e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Xor",
+      "iterations": 25000,
+      "total_ns": 1.00089e+06,
+      "ns_per_op": 40.0354,
+      "ops_per_sec": 2.49779e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Xor_InPlace",
+      "iterations": 25000,
+      "total_ns": 275980,
+      "ns_per_op": 11.0392,
+      "ops_per_sec": 9.05863e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Shl",
+      "iterations": 25000,
+      "total_ns": 875701,
+      "ns_per_op": 35.028,
+      "ops_per_sec": 2.85486e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Shl_InPlace",
+      "iterations": 25000,
+      "total_ns": 195923,
+      "ns_per_op": 7.83692,
+      "ops_per_sec": 1.27601e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Shr",
+      "iterations": 25000,
+      "total_ns": 896553,
+      "ns_per_op": 35.8621,
+      "ops_per_sec": 2.78846e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Shr_InPlace",
+      "iterations": 25000,
+      "total_ns": 231296,
+      "ns_per_op": 9.25184,
+      "ops_per_sec": 1.08087e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Neg",
+      "iterations": 25000,
+      "total_ns": 802757,
+      "ns_per_op": 32.1103,
+      "ops_per_sec": 3.11427e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Not",
+      "iterations": 25000,
+      "total_ns": 802793,
+      "ns_per_op": 32.1117,
+      "ops_per_sec": 3.11413e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Cmp",
+      "iterations": 25000,
+      "total_ns": 173018,
+      "ns_per_op": 6.92072,
+      "ops_per_sec": 1.44494e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "ToString_10",
+      "iterations": 10000,
+      "total_ns": 1.62575e+06,
+      "ns_per_op": 162.575,
+      "ops_per_sec": 6.151e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "FromString_10",
+      "iterations": 10000,
+      "total_ns": 1.14446e+06,
+      "ns_per_op": 114.446,
+      "ops_per_sec": 8.73775e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "MemPressure",
+      "iterations": 25000,
+      "total_ns": 2.49573e+06,
+      "ns_per_op": 99.8293,
+      "ops_per_sec": 1.00171e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 64,
+      "operation": "Chained_Expr",
+      "iterations": 25000,
+      "total_ns": 2.25971e+06,
+      "ns_per_op": 90.3886,
+      "ops_per_sec": 1.10633e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Add",
+      "iterations": 25000,
+      "total_ns": 963867,
+      "ns_per_op": 38.5547,
+      "ops_per_sec": 2.59372e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Add_InPlace",
+      "iterations": 25000,
+      "total_ns": 309629,
+      "ns_per_op": 12.3852,
+      "ops_per_sec": 8.07418e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Sub",
+      "iterations": 25000,
+      "total_ns": 1.02777e+06,
+      "ns_per_op": 41.111,
+      "ops_per_sec": 2.43244e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Sub_InPlace",
+      "iterations": 25000,
+      "total_ns": 319780,
+      "ns_per_op": 12.7912,
+      "ops_per_sec": 7.81787e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Mul",
+      "iterations": 25000,
+      "total_ns": 1.23877e+06,
+      "ns_per_op": 49.5509,
+      "ops_per_sec": 2.01813e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Mul_InPlace",
+      "iterations": 25000,
+      "total_ns": 839867,
+      "ns_per_op": 33.5947,
+      "ops_per_sec": 2.97666e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Div",
+      "iterations": 25000,
+      "total_ns": 2.30097e+06,
+      "ns_per_op": 92.039,
+      "ops_per_sec": 1.0865e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Div_InPlace",
+      "iterations": 25000,
+      "total_ns": 1.73062e+06,
+      "ns_per_op": 69.225,
+      "ops_per_sec": 1.44457e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Mod",
+      "iterations": 25000,
+      "total_ns": 2.27032e+06,
+      "ns_per_op": 90.813,
+      "ops_per_sec": 1.10116e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Mod_InPlace",
+      "iterations": 25000,
+      "total_ns": 1.75573e+06,
+      "ns_per_op": 70.2294,
+      "ops_per_sec": 1.42391e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "And",
+      "iterations": 25000,
+      "total_ns": 981996,
+      "ns_per_op": 39.2798,
+      "ops_per_sec": 2.54584e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "And_InPlace",
+      "iterations": 25000,
+      "total_ns": 299979,
+      "ns_per_op": 11.9992,
+      "ops_per_sec": 8.33392e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Or",
+      "iterations": 25000,
+      "total_ns": 1.03605e+06,
+      "ns_per_op": 41.4421,
+      "ops_per_sec": 2.41301e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Or_InPlace",
+      "iterations": 25000,
+      "total_ns": 259924,
+      "ns_per_op": 10.397,
+      "ops_per_sec": 9.6182e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Xor",
+      "iterations": 25000,
+      "total_ns": 1.08094e+06,
+      "ns_per_op": 43.2376,
+      "ops_per_sec": 2.3128e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Xor_InPlace",
+      "iterations": 25000,
+      "total_ns": 280685,
+      "ns_per_op": 11.2274,
+      "ops_per_sec": 8.90678e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Shl",
+      "iterations": 25000,
+      "total_ns": 816756,
+      "ns_per_op": 32.6702,
+      "ops_per_sec": 3.06089e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Shl_InPlace",
+      "iterations": 25000,
+      "total_ns": 210500,
+      "ns_per_op": 8.42,
+      "ops_per_sec": 1.18765e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Shr",
+      "iterations": 25000,
+      "total_ns": 851960,
+      "ns_per_op": 34.0784,
+      "ops_per_sec": 2.93441e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Shr_InPlace",
+      "iterations": 25000,
+      "total_ns": 242001,
+      "ns_per_op": 9.68004,
+      "ops_per_sec": 1.03305e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Neg",
+      "iterations": 25000,
+      "total_ns": 743738,
+      "ns_per_op": 29.7495,
+      "ops_per_sec": 3.3614e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Not",
+      "iterations": 25000,
+      "total_ns": 773016,
+      "ns_per_op": 30.9206,
+      "ops_per_sec": 3.23409e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Cmp",
+      "iterations": 25000,
+      "total_ns": 169611,
+      "ns_per_op": 6.78444,
+      "ops_per_sec": 1.47396e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "ToString_10",
+      "iterations": 10000,
+      "total_ns": 2.19753e+06,
+      "ns_per_op": 219.753,
+      "ops_per_sec": 4.55057e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "FromString_10",
+      "iterations": 10000,
+      "total_ns": 1.62657e+06,
+      "ns_per_op": 162.657,
+      "ops_per_sec": 6.14791e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "MemPressure",
+      "iterations": 25000,
+      "total_ns": 2.52749e+06,
+      "ns_per_op": 101.1,
+      "ops_per_sec": 9.89123e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 128,
+      "operation": "Chained_Expr",
+      "iterations": 25000,
+      "total_ns": 3.13862e+06,
+      "ns_per_op": 125.545,
+      "ops_per_sec": 7.96529e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Add",
+      "iterations": 25000,
+      "total_ns": 1.07574e+06,
+      "ns_per_op": 43.0295,
+      "ops_per_sec": 2.32399e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Add_InPlace",
+      "iterations": 25000,
+      "total_ns": 404293,
+      "ns_per_op": 16.1717,
+      "ops_per_sec": 6.18363e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Sub",
+      "iterations": 25000,
+      "total_ns": 1.16246e+06,
+      "ns_per_op": 46.4984,
+      "ops_per_sec": 2.15061e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Sub_InPlace",
+      "iterations": 25000,
+      "total_ns": 443221,
+      "ns_per_op": 17.7288,
+      "ops_per_sec": 5.64053e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Mul",
+      "iterations": 25000,
+      "total_ns": 1.97948e+06,
+      "ns_per_op": 79.179,
+      "ops_per_sec": 1.26296e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Mul_InPlace",
+      "iterations": 25000,
+      "total_ns": 1.57775e+06,
+      "ns_per_op": 63.1101,
+      "ops_per_sec": 1.58453e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Div",
+      "iterations": 25000,
+      "total_ns": 2.72481e+06,
+      "ns_per_op": 108.992,
+      "ops_per_sec": 9.17497e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Div_InPlace",
+      "iterations": 25000,
+      "total_ns": 2.1706e+06,
+      "ns_per_op": 86.8242,
+      "ops_per_sec": 1.15175e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Mod",
+      "iterations": 25000,
+      "total_ns": 3.27304e+06,
+      "ns_per_op": 130.922,
+      "ops_per_sec": 7.63815e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Mod_InPlace",
+      "iterations": 25000,
+      "total_ns": 2.64726e+06,
+      "ns_per_op": 105.89,
+      "ops_per_sec": 9.44374e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "And",
+      "iterations": 25000,
+      "total_ns": 1.0749e+06,
+      "ns_per_op": 42.9962,
+      "ops_per_sec": 2.32579e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "And_InPlace",
+      "iterations": 25000,
+      "total_ns": 408555,
+      "ns_per_op": 16.3422,
+      "ops_per_sec": 6.11913e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Or",
+      "iterations": 25000,
+      "total_ns": 1.12809e+06,
+      "ns_per_op": 45.1236,
+      "ops_per_sec": 2.21614e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Or_InPlace",
+      "iterations": 25000,
+      "total_ns": 394966,
+      "ns_per_op": 15.7986,
+      "ops_per_sec": 6.32966e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Xor",
+      "iterations": 25000,
+      "total_ns": 1.15718e+06,
+      "ns_per_op": 46.2873,
+      "ops_per_sec": 2.16042e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Xor_InPlace",
+      "iterations": 25000,
+      "total_ns": 421095,
+      "ns_per_op": 16.8438,
+      "ops_per_sec": 5.9369e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Shl",
+      "iterations": 25000,
+      "total_ns": 865071,
+      "ns_per_op": 34.6028,
+      "ops_per_sec": 2.88994e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Shl_InPlace",
+      "iterations": 25000,
+      "total_ns": 249574,
+      "ns_per_op": 9.98296,
+      "ops_per_sec": 1.00171e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Shr",
+      "iterations": 25000,
+      "total_ns": 913589,
+      "ns_per_op": 36.5436,
+      "ops_per_sec": 2.73646e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Shr_InPlace",
+      "iterations": 25000,
+      "total_ns": 277070,
+      "ns_per_op": 11.0828,
+      "ops_per_sec": 9.02299e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Neg",
+      "iterations": 25000,
+      "total_ns": 781479,
+      "ns_per_op": 31.2592,
+      "ops_per_sec": 3.19906e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Not",
+      "iterations": 25000,
+      "total_ns": 812034,
+      "ns_per_op": 32.4814,
+      "ops_per_sec": 3.07869e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Cmp",
+      "iterations": 25000,
+      "total_ns": 202129,
+      "ns_per_op": 8.08516,
+      "ops_per_sec": 1.23683e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "ToString_10",
+      "iterations": 10000,
+      "total_ns": 3.74362e+06,
+      "ns_per_op": 374.362,
+      "ops_per_sec": 2.67121e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "FromString_10",
+      "iterations": 10000,
+      "total_ns": 2.74344e+06,
+      "ns_per_op": 274.344,
+      "ops_per_sec": 3.64507e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "MemPressure",
+      "iterations": 25000,
+      "total_ns": 2.6321e+06,
+      "ns_per_op": 105.284,
+      "ops_per_sec": 9.49811e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "small",
+      "bits": 256,
+      "operation": "Chained_Expr",
+      "iterations": 25000,
+      "total_ns": 4.23799e+06,
+      "ns_per_op": 169.519,
+      "ops_per_sec": 5.89903e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Add",
+      "iterations": 2000,
+      "total_ns": 101703,
+      "ns_per_op": 50.8515,
+      "ops_per_sec": 1.96651e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Add_InPlace",
+      "iterations": 2000,
+      "total_ns": 30296,
+      "ns_per_op": 15.148,
+      "ops_per_sec": 6.60153e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Sub",
+      "iterations": 2000,
+      "total_ns": 100314,
+      "ns_per_op": 50.157,
+      "ops_per_sec": 1.99374e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Sub_InPlace",
+      "iterations": 2000,
+      "total_ns": 35318,
+      "ns_per_op": 17.659,
+      "ops_per_sec": 5.66283e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Mul",
+      "iterations": 2000,
+      "total_ns": 377813,
+      "ns_per_op": 188.906,
+      "ops_per_sec": 5.29362e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Mul_InPlace",
+      "iterations": 2000,
+      "total_ns": 348703,
+      "ns_per_op": 174.351,
+      "ops_per_sec": 5.73554e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Div",
+      "iterations": 2000,
+      "total_ns": 272240,
+      "ns_per_op": 136.12,
+      "ops_per_sec": 7.34646e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Div_InPlace",
+      "iterations": 2000,
+      "total_ns": 229557,
+      "ns_per_op": 114.778,
+      "ops_per_sec": 8.71243e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Mod",
+      "iterations": 2000,
+      "total_ns": 363629,
+      "ns_per_op": 181.815,
+      "ops_per_sec": 5.50011e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Mod_InPlace",
+      "iterations": 2000,
+      "total_ns": 314443,
+      "ns_per_op": 157.221,
+      "ops_per_sec": 6.36045e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "And",
+      "iterations": 2000,
+      "total_ns": 95648,
+      "ns_per_op": 47.824,
+      "ops_per_sec": 2.091e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "And_InPlace",
+      "iterations": 2000,
+      "total_ns": 31632,
+      "ns_per_op": 15.816,
+      "ops_per_sec": 6.32271e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Or",
+      "iterations": 2000,
+      "total_ns": 98574,
+      "ns_per_op": 49.287,
+      "ops_per_sec": 2.02893e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Or_InPlace",
+      "iterations": 2000,
+      "total_ns": 29909,
+      "ns_per_op": 14.9545,
+      "ops_per_sec": 6.68695e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Xor",
+      "iterations": 2000,
+      "total_ns": 100684,
+      "ns_per_op": 50.342,
+      "ops_per_sec": 1.98641e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Xor_InPlace",
+      "iterations": 2000,
+      "total_ns": 30407,
+      "ns_per_op": 15.2035,
+      "ops_per_sec": 6.57743e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Shl",
+      "iterations": 2000,
+      "total_ns": 73778,
+      "ns_per_op": 36.889,
+      "ops_per_sec": 2.71084e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Shl_InPlace",
+      "iterations": 2000,
+      "total_ns": 25321,
+      "ns_per_op": 12.6605,
+      "ops_per_sec": 7.89858e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Shr",
+      "iterations": 2000,
+      "total_ns": 78685,
+      "ns_per_op": 39.3425,
+      "ops_per_sec": 2.54178e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Shr_InPlace",
+      "iterations": 2000,
+      "total_ns": 28294,
+      "ns_per_op": 14.147,
+      "ops_per_sec": 7.06864e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Neg",
+      "iterations": 2000,
+      "total_ns": 62667,
+      "ns_per_op": 31.3335,
+      "ops_per_sec": 3.19147e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Not",
+      "iterations": 2000,
+      "total_ns": 68704,
+      "ns_per_op": 34.352,
+      "ops_per_sec": 2.91104e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Cmp",
+      "iterations": 2000,
+      "total_ns": 11648,
+      "ns_per_op": 5.824,
+      "ops_per_sec": 1.71703e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "ToString_10",
+      "iterations": 1000,
+      "total_ns": 756183,
+      "ns_per_op": 756.183,
+      "ops_per_sec": 1.32243e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "FromString_10",
+      "iterations": 1000,
+      "total_ns": 507517,
+      "ns_per_op": 507.517,
+      "ops_per_sec": 1.97038e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "MemPressure",
+      "iterations": 2000,
+      "total_ns": 231851,
+      "ns_per_op": 115.925,
+      "ops_per_sec": 8.62623e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Chained_Expr",
+      "iterations": 2000,
+      "total_ns": 631627,
+      "ns_per_op": 315.813,
+      "ops_per_sec": 3.16643e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Add",
+      "iterations": 2000,
+      "total_ns": 112037,
+      "ns_per_op": 56.0185,
+      "ops_per_sec": 1.78512e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Add_InPlace",
+      "iterations": 2000,
+      "total_ns": 37408,
+      "ns_per_op": 18.704,
+      "ops_per_sec": 5.34645e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Sub",
+      "iterations": 2000,
+      "total_ns": 112648,
+      "ns_per_op": 56.324,
+      "ops_per_sec": 1.77544e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Sub_InPlace",
+      "iterations": 2000,
+      "total_ns": 39221,
+      "ns_per_op": 19.6105,
+      "ops_per_sec": 5.09931e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Mul",
+      "iterations": 2000,
+      "total_ns": 1.17983e+06,
+      "ns_per_op": 589.914,
+      "ops_per_sec": 1.69516e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Mul_InPlace",
+      "iterations": 2000,
+      "total_ns": 1.15261e+06,
+      "ns_per_op": 576.304,
+      "ops_per_sec": 1.7352e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Div",
+      "iterations": 2000,
+      "total_ns": 403609,
+      "ns_per_op": 201.804,
+      "ops_per_sec": 4.95529e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Div_InPlace",
+      "iterations": 2000,
+      "total_ns": 363591,
+      "ns_per_op": 181.796,
+      "ops_per_sec": 5.50069e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Mod",
+      "iterations": 2000,
+      "total_ns": 633313,
+      "ns_per_op": 316.656,
+      "ops_per_sec": 3.158e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Mod_InPlace",
+      "iterations": 2000,
+      "total_ns": 591165,
+      "ns_per_op": 295.582,
+      "ops_per_sec": 3.38315e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "And",
+      "iterations": 2000,
+      "total_ns": 105074,
+      "ns_per_op": 52.537,
+      "ops_per_sec": 1.90342e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "And_InPlace",
+      "iterations": 2000,
+      "total_ns": 36242,
+      "ns_per_op": 18.121,
+      "ops_per_sec": 5.51846e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Or",
+      "iterations": 2000,
+      "total_ns": 109481,
+      "ns_per_op": 54.7405,
+      "ops_per_sec": 1.8268e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Or_InPlace",
+      "iterations": 2000,
+      "total_ns": 33888,
+      "ns_per_op": 16.944,
+      "ops_per_sec": 5.90179e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Xor",
+      "iterations": 2000,
+      "total_ns": 111610,
+      "ns_per_op": 55.805,
+      "ops_per_sec": 1.79195e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Xor_InPlace",
+      "iterations": 2000,
+      "total_ns": 37516,
+      "ns_per_op": 18.758,
+      "ops_per_sec": 5.33106e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Shl",
+      "iterations": 2000,
+      "total_ns": 84833,
+      "ns_per_op": 42.4165,
+      "ops_per_sec": 2.35757e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Shl_InPlace",
+      "iterations": 2000,
+      "total_ns": 35129,
+      "ns_per_op": 17.5645,
+      "ops_per_sec": 5.6933e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Shr",
+      "iterations": 2000,
+      "total_ns": 84852,
+      "ns_per_op": 42.426,
+      "ops_per_sec": 2.35705e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Shr_InPlace",
+      "iterations": 2000,
+      "total_ns": 36279,
+      "ns_per_op": 18.1395,
+      "ops_per_sec": 5.51283e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Neg",
+      "iterations": 2000,
+      "total_ns": 68296,
+      "ns_per_op": 34.148,
+      "ops_per_sec": 2.92843e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Not",
+      "iterations": 2000,
+      "total_ns": 71926,
+      "ns_per_op": 35.963,
+      "ops_per_sec": 2.78064e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Cmp",
+      "iterations": 2000,
+      "total_ns": 10759,
+      "ns_per_op": 5.3795,
+      "ops_per_sec": 1.85891e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "ToString_10",
+      "iterations": 1000,
+      "total_ns": 1.8301e+06,
+      "ns_per_op": 1830.1,
+      "ops_per_sec": 546417
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "FromString_10",
+      "iterations": 1000,
+      "total_ns": 1.09231e+06,
+      "ns_per_op": 1092.31,
+      "ops_per_sec": 915490
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "MemPressure",
+      "iterations": 2000,
+      "total_ns": 260388,
+      "ns_per_op": 130.194,
+      "ops_per_sec": 7.68085e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Chained_Expr",
+      "iterations": 2000,
+      "total_ns": 1.57164e+06,
+      "ns_per_op": 785.821,
+      "ops_per_sec": 1.27255e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Add",
+      "iterations": 1000,
+      "total_ns": 61407,
+      "ns_per_op": 61.407,
+      "ops_per_sec": 1.62848e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Add_InPlace",
+      "iterations": 1000,
+      "total_ns": 27966,
+      "ns_per_op": 27.966,
+      "ops_per_sec": 3.57577e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Sub",
+      "iterations": 1000,
+      "total_ns": 61296,
+      "ns_per_op": 61.296,
+      "ops_per_sec": 1.63143e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Sub_InPlace",
+      "iterations": 1000,
+      "total_ns": 28371,
+      "ns_per_op": 28.371,
+      "ops_per_sec": 3.52473e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Mul",
+      "iterations": 1000,
+      "total_ns": 1.76883e+06,
+      "ns_per_op": 1768.83,
+      "ops_per_sec": 565346
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Mul_InPlace",
+      "iterations": 1000,
+      "total_ns": 1.7565e+06,
+      "ns_per_op": 1756.49,
+      "ops_per_sec": 569316
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Div",
+      "iterations": 1000,
+      "total_ns": 389591,
+      "ns_per_op": 389.591,
+      "ops_per_sec": 2.56679e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Div_InPlace",
+      "iterations": 1000,
+      "total_ns": 375906,
+      "ns_per_op": 375.906,
+      "ops_per_sec": 2.66024e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Mod",
+      "iterations": 1000,
+      "total_ns": 793627,
+      "ns_per_op": 793.627,
+      "ops_per_sec": 1.26004e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Mod_InPlace",
+      "iterations": 1000,
+      "total_ns": 775256,
+      "ns_per_op": 775.256,
+      "ops_per_sec": 1.2899e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "And",
+      "iterations": 1000,
+      "total_ns": 58259,
+      "ns_per_op": 58.259,
+      "ops_per_sec": 1.71647e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "And_InPlace",
+      "iterations": 1000,
+      "total_ns": 29351,
+      "ns_per_op": 29.351,
+      "ops_per_sec": 3.40704e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Or",
+      "iterations": 1000,
+      "total_ns": 60574,
+      "ns_per_op": 60.574,
+      "ops_per_sec": 1.65087e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Or_InPlace",
+      "iterations": 1000,
+      "total_ns": 29981,
+      "ns_per_op": 29.981,
+      "ops_per_sec": 3.33545e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Xor",
+      "iterations": 1000,
+      "total_ns": 60870,
+      "ns_per_op": 60.87,
+      "ops_per_sec": 1.64285e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Xor_InPlace",
+      "iterations": 1000,
+      "total_ns": 31202,
+      "ns_per_op": 31.202,
+      "ops_per_sec": 3.20492e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Shl",
+      "iterations": 1000,
+      "total_ns": 52130,
+      "ns_per_op": 52.13,
+      "ops_per_sec": 1.91828e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Shl_InPlace",
+      "iterations": 1000,
+      "total_ns": 31815,
+      "ns_per_op": 31.815,
+      "ops_per_sec": 3.14317e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Shr",
+      "iterations": 1000,
+      "total_ns": 52222,
+      "ns_per_op": 52.222,
+      "ops_per_sec": 1.9149e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Shr_InPlace",
+      "iterations": 1000,
+      "total_ns": 31573,
+      "ns_per_op": 31.573,
+      "ops_per_sec": 3.16726e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Neg",
+      "iterations": 1000,
+      "total_ns": 38055,
+      "ns_per_op": 38.055,
+      "ops_per_sec": 2.62778e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Not",
+      "iterations": 1000,
+      "total_ns": 41222,
+      "ns_per_op": 41.222,
+      "ops_per_sec": 2.42589e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Cmp",
+      "iterations": 1000,
+      "total_ns": 4630,
+      "ns_per_op": 4.63,
+      "ops_per_sec": 2.15983e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "ToString_10",
+      "iterations": 500,
+      "total_ns": 2.15366e+06,
+      "ns_per_op": 4307.32,
+      "ops_per_sec": 232163
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "FromString_10",
+      "iterations": 500,
+      "total_ns": 1.42601e+06,
+      "ns_per_op": 2852.03,
+      "ops_per_sec": 350628
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "MemPressure",
+      "iterations": 1000,
+      "total_ns": 152536,
+      "ns_per_op": 152.536,
+      "ops_per_sec": 6.55583e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Chained_Expr",
+      "iterations": 1000,
+      "total_ns": 2.13984e+06,
+      "ns_per_op": 2139.84,
+      "ops_per_sec": 467324
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Add",
+      "iterations": 500,
+      "total_ns": 41037,
+      "ns_per_op": 82.074,
+      "ops_per_sec": 1.21841e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Add_InPlace",
+      "iterations": 500,
+      "total_ns": 23407,
+      "ns_per_op": 46.814,
+      "ops_per_sec": 2.13611e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Sub",
+      "iterations": 500,
+      "total_ns": 41259,
+      "ns_per_op": 82.518,
+      "ops_per_sec": 1.21186e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Sub_InPlace",
+      "iterations": 500,
+      "total_ns": 24001,
+      "ns_per_op": 48.002,
+      "ops_per_sec": 2.08325e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Mul",
+      "iterations": 500,
+      "total_ns": 2.67256e+06,
+      "ns_per_op": 5345.13,
+      "ops_per_sec": 187086
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Mul_InPlace",
+      "iterations": 500,
+      "total_ns": 2.67066e+06,
+      "ns_per_op": 5341.31,
+      "ops_per_sec": 187220
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Div",
+      "iterations": 500,
+      "total_ns": 470721,
+      "ns_per_op": 941.442,
+      "ops_per_sec": 1.0622e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Div_InPlace",
+      "iterations": 500,
+      "total_ns": 468591,
+      "ns_per_op": 937.182,
+      "ops_per_sec": 1.06703e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Mod",
+      "iterations": 500,
+      "total_ns": 1.2275e+06,
+      "ns_per_op": 2454.99,
+      "ops_per_sec": 407333
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Mod_InPlace",
+      "iterations": 500,
+      "total_ns": 1.22148e+06,
+      "ns_per_op": 2442.95,
+      "ops_per_sec": 409340
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "And",
+      "iterations": 500,
+      "total_ns": 39834,
+      "ns_per_op": 79.668,
+      "ops_per_sec": 1.25521e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "And_InPlace",
+      "iterations": 500,
+      "total_ns": 24685,
+      "ns_per_op": 49.37,
+      "ops_per_sec": 2.02552e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Or",
+      "iterations": 500,
+      "total_ns": 39963,
+      "ns_per_op": 79.926,
+      "ops_per_sec": 1.25116e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Or_InPlace",
+      "iterations": 500,
+      "total_ns": 24334,
+      "ns_per_op": 48.668,
+      "ops_per_sec": 2.05474e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Xor",
+      "iterations": 500,
+      "total_ns": 40537,
+      "ns_per_op": 81.074,
+      "ops_per_sec": 1.23344e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Xor_InPlace",
+      "iterations": 500,
+      "total_ns": 25130,
+      "ns_per_op": 50.26,
+      "ops_per_sec": 1.98965e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Shl",
+      "iterations": 500,
+      "total_ns": 36815,
+      "ns_per_op": 73.63,
+      "ops_per_sec": 1.35814e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Shl_InPlace",
+      "iterations": 500,
+      "total_ns": 26777,
+      "ns_per_op": 53.554,
+      "ops_per_sec": 1.86727e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Shr",
+      "iterations": 500,
+      "total_ns": 36445,
+      "ns_per_op": 72.89,
+      "ops_per_sec": 1.37193e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Shr_InPlace",
+      "iterations": 500,
+      "total_ns": 27168,
+      "ns_per_op": 54.336,
+      "ops_per_sec": 1.8404e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Neg",
+      "iterations": 500,
+      "total_ns": 23704,
+      "ns_per_op": 47.408,
+      "ops_per_sec": 2.10935e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Not",
+      "iterations": 500,
+      "total_ns": 26389,
+      "ns_per_op": 52.778,
+      "ops_per_sec": 1.89473e+07
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Cmp",
+      "iterations": 500,
+      "total_ns": 2222,
+      "ns_per_op": 4.444,
+      "ops_per_sec": 2.25023e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "ToString_10",
+      "iterations": 200,
+      "total_ns": 2.20775e+06,
+      "ns_per_op": 11038.8,
+      "ops_per_sec": 90589.9
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "FromString_10",
+      "iterations": 200,
+      "total_ns": 1.71544e+06,
+      "ns_per_op": 8577.19,
+      "ops_per_sec": 116588
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "MemPressure",
+      "iterations": 500,
+      "total_ns": 107500,
+      "ns_per_op": 215,
+      "ops_per_sec": 4.65116e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Chained_Expr",
+      "iterations": 500,
+      "total_ns": 3.25778e+06,
+      "ns_per_op": 6515.57,
+      "ops_per_sec": 153479
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Add",
+      "iterations": 30,
+      "total_ns": 6778,
+      "ns_per_op": 225.933,
+      "ops_per_sec": 4.42608e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Add_InPlace",
+      "iterations": 30,
+      "total_ns": 4296,
+      "ns_per_op": 143.2,
+      "ops_per_sec": 6.98324e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Sub",
+      "iterations": 30,
+      "total_ns": 6760,
+      "ns_per_op": 225.333,
+      "ops_per_sec": 4.43787e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Sub_InPlace",
+      "iterations": 30,
+      "total_ns": 4332,
+      "ns_per_op": 144.4,
+      "ops_per_sec": 6.92521e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Mul",
+      "iterations": 20,
+      "total_ns": 810127,
+      "ns_per_op": 40506.3,
+      "ops_per_sec": 24687.5
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Mul_InPlace",
+      "iterations": 20,
+      "total_ns": 805868,
+      "ns_per_op": 40293.4,
+      "ops_per_sec": 24818
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Div",
+      "iterations": 20,
+      "total_ns": 163407,
+      "ns_per_op": 8170.35,
+      "ops_per_sec": 122394
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Div_InPlace",
+      "iterations": 20,
+      "total_ns": 164369,
+      "ns_per_op": 8218.45,
+      "ops_per_sec": 121677
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Mod",
+      "iterations": 20,
+      "total_ns": 428609,
+      "ns_per_op": 21430.5,
+      "ops_per_sec": 46662.6
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Mod_InPlace",
+      "iterations": 20,
+      "total_ns": 425629,
+      "ns_per_op": 21281.5,
+      "ops_per_sec": 46989.3
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "And",
+      "iterations": 30,
+      "total_ns": 6278,
+      "ns_per_op": 209.267,
+      "ops_per_sec": 4.77859e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "And_InPlace",
+      "iterations": 30,
+      "total_ns": 3870,
+      "ns_per_op": 129,
+      "ops_per_sec": 7.75194e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Or",
+      "iterations": 30,
+      "total_ns": 6518,
+      "ns_per_op": 217.267,
+      "ops_per_sec": 4.60264e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Or_InPlace",
+      "iterations": 30,
+      "total_ns": 3870,
+      "ns_per_op": 129,
+      "ops_per_sec": 7.75194e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Xor",
+      "iterations": 30,
+      "total_ns": 6574,
+      "ns_per_op": 219.133,
+      "ops_per_sec": 4.56343e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Xor_InPlace",
+      "iterations": 30,
+      "total_ns": 3889,
+      "ns_per_op": 129.633,
+      "ops_per_sec": 7.71407e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Shl",
+      "iterations": 30,
+      "total_ns": 7204,
+      "ns_per_op": 240.133,
+      "ops_per_sec": 4.16435e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Shl_InPlace",
+      "iterations": 30,
+      "total_ns": 5128,
+      "ns_per_op": 170.933,
+      "ops_per_sec": 5.85023e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Shr",
+      "iterations": 30,
+      "total_ns": 7240,
+      "ns_per_op": 241.333,
+      "ops_per_sec": 4.14365e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Shr_InPlace",
+      "iterations": 30,
+      "total_ns": 5166,
+      "ns_per_op": 172.2,
+      "ops_per_sec": 5.8072e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Neg",
+      "iterations": 30,
+      "total_ns": 4222,
+      "ns_per_op": 140.733,
+      "ops_per_sec": 7.10564e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Not",
+      "iterations": 30,
+      "total_ns": 4760,
+      "ns_per_op": 158.667,
+      "ops_per_sec": 6.30252e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Cmp",
+      "iterations": 30,
+      "total_ns": 185,
+      "ns_per_op": 6.16667,
+      "ops_per_sec": 1.62162e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "ToString_10",
+      "iterations": 10,
+      "total_ns": 903868,
+      "ns_per_op": 90386.8,
+      "ops_per_sec": 11063.6
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "FromString_10",
+      "iterations": 10,
+      "total_ns": 569313,
+      "ns_per_op": 56931.3,
+      "ops_per_sec": 17565
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "MemPressure",
+      "iterations": 20,
+      "total_ns": 13351,
+      "ns_per_op": 667.55,
+      "ops_per_sec": 1.49802e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Chained_Expr",
+      "iterations": 20,
+      "total_ns": 906756,
+      "ns_per_op": 45337.8,
+      "ops_per_sec": 22056.7
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Add",
+      "iterations": 20,
+      "total_ns": 7240,
+      "ns_per_op": 362,
+      "ops_per_sec": 2.76243e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Add_InPlace",
+      "iterations": 20,
+      "total_ns": 5038,
+      "ns_per_op": 251.9,
+      "ops_per_sec": 3.96983e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Sub",
+      "iterations": 20,
+      "total_ns": 7241,
+      "ns_per_op": 362.05,
+      "ops_per_sec": 2.76205e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Sub_InPlace",
+      "iterations": 20,
+      "total_ns": 5093,
+      "ns_per_op": 254.65,
+      "ops_per_sec": 3.92696e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Mul",
+      "iterations": 10,
+      "total_ns": 1.05429e+06,
+      "ns_per_op": 105429,
+      "ops_per_sec": 9485.04
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Mul_InPlace",
+      "iterations": 10,
+      "total_ns": 1.0512e+06,
+      "ns_per_op": 105120,
+      "ops_per_sec": 9512.94
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Div",
+      "iterations": 10,
+      "total_ns": 360684,
+      "ns_per_op": 36068.4,
+      "ops_per_sec": 27725.1
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Div_InPlace",
+      "iterations": 10,
+      "total_ns": 360073,
+      "ns_per_op": 36007.3,
+      "ops_per_sec": 27772.1
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Mod",
+      "iterations": 10,
+      "total_ns": 793757,
+      "ns_per_op": 79375.7,
+      "ops_per_sec": 12598.3
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Mod_InPlace",
+      "iterations": 10,
+      "total_ns": 791090,
+      "ns_per_op": 79109,
+      "ops_per_sec": 12640.8
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "And",
+      "iterations": 20,
+      "total_ns": 6204,
+      "ns_per_op": 310.2,
+      "ops_per_sec": 3.22373e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "And_InPlace",
+      "iterations": 20,
+      "total_ns": 4907,
+      "ns_per_op": 245.35,
+      "ops_per_sec": 4.07581e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Or",
+      "iterations": 20,
+      "total_ns": 6778,
+      "ns_per_op": 338.9,
+      "ops_per_sec": 2.95072e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Or_InPlace",
+      "iterations": 20,
+      "total_ns": 4907,
+      "ns_per_op": 245.35,
+      "ops_per_sec": 4.07581e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Xor",
+      "iterations": 20,
+      "total_ns": 6778,
+      "ns_per_op": 338.9,
+      "ops_per_sec": 2.95072e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Xor_InPlace",
+      "iterations": 20,
+      "total_ns": 4926,
+      "ns_per_op": 246.3,
+      "ops_per_sec": 4.06009e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Shl",
+      "iterations": 20,
+      "total_ns": 7889,
+      "ns_per_op": 394.45,
+      "ops_per_sec": 2.53518e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Shl_InPlace",
+      "iterations": 20,
+      "total_ns": 6816,
+      "ns_per_op": 340.8,
+      "ops_per_sec": 2.93427e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Shr",
+      "iterations": 20,
+      "total_ns": 7889,
+      "ns_per_op": 394.45,
+      "ops_per_sec": 2.53518e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Shr_InPlace",
+      "iterations": 20,
+      "total_ns": 6778,
+      "ns_per_op": 338.9,
+      "ops_per_sec": 2.95072e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Neg",
+      "iterations": 20,
+      "total_ns": 3926,
+      "ns_per_op": 196.3,
+      "ops_per_sec": 5.09424e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Not",
+      "iterations": 20,
+      "total_ns": 4740,
+      "ns_per_op": 237,
+      "ops_per_sec": 4.21941e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Cmp",
+      "iterations": 20,
+      "total_ns": 148,
+      "ns_per_op": 7.4,
+      "ops_per_sec": 1.35135e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "ToString_10",
+      "iterations": 10,
+      "total_ns": 2.71492e+06,
+      "ns_per_op": 271492,
+      "ops_per_sec": 3683.36
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "FromString_10",
+      "iterations": 10,
+      "total_ns": 1.58035e+06,
+      "ns_per_op": 158035,
+      "ops_per_sec": 6327.72
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "MemPressure",
+      "iterations": 10,
+      "total_ns": 11703,
+      "ns_per_op": 1170.3,
+      "ops_per_sec": 854482
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Chained_Expr",
+      "iterations": 10,
+      "total_ns": 1.21772e+06,
+      "ns_per_op": 121772,
+      "ops_per_sec": 8212.08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Add",
+      "iterations": 10,
+      "total_ns": 5871,
+      "ns_per_op": 587.1,
+      "ops_per_sec": 1.70329e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Add_InPlace",
+      "iterations": 10,
+      "total_ns": 5111,
+      "ns_per_op": 511.1,
+      "ops_per_sec": 1.95656e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Sub",
+      "iterations": 10,
+      "total_ns": 5888,
+      "ns_per_op": 588.8,
+      "ops_per_sec": 1.69837e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Sub_InPlace",
+      "iterations": 10,
+      "total_ns": 5111,
+      "ns_per_op": 511.1,
+      "ops_per_sec": 1.95656e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Mul",
+      "iterations": 10,
+      "total_ns": 2.7669e+06,
+      "ns_per_op": 276690,
+      "ops_per_sec": 3614.16
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Mul_InPlace",
+      "iterations": 10,
+      "total_ns": 2.76625e+06,
+      "ns_per_op": 276625,
+      "ops_per_sec": 3615
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Div",
+      "iterations": 10,
+      "total_ns": 804960,
+      "ns_per_op": 80496,
+      "ops_per_sec": 12423
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Div_InPlace",
+      "iterations": 10,
+      "total_ns": 804293,
+      "ns_per_op": 80429.3,
+      "ops_per_sec": 12433.3
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Mod",
+      "iterations": 10,
+      "total_ns": 1.97966e+06,
+      "ns_per_op": 197966,
+      "ops_per_sec": 5051.37
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Mod_InPlace",
+      "iterations": 10,
+      "total_ns": 1.9792e+06,
+      "ns_per_op": 197920,
+      "ops_per_sec": 5052.55
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "And",
+      "iterations": 10,
+      "total_ns": 5445,
+      "ns_per_op": 544.5,
+      "ops_per_sec": 1.83655e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "And_InPlace",
+      "iterations": 10,
+      "total_ns": 5037,
+      "ns_per_op": 503.7,
+      "ops_per_sec": 1.98531e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Or",
+      "iterations": 10,
+      "total_ns": 6000,
+      "ns_per_op": 600,
+      "ops_per_sec": 1.66667e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Or_InPlace",
+      "iterations": 10,
+      "total_ns": 5055,
+      "ns_per_op": 505.5,
+      "ops_per_sec": 1.97824e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Xor",
+      "iterations": 10,
+      "total_ns": 6074,
+      "ns_per_op": 607.4,
+      "ops_per_sec": 1.64636e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Xor_InPlace",
+      "iterations": 10,
+      "total_ns": 5074,
+      "ns_per_op": 507.4,
+      "ops_per_sec": 1.97083e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Shl",
+      "iterations": 10,
+      "total_ns": 7408,
+      "ns_per_op": 740.8,
+      "ops_per_sec": 1.34989e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Shl_InPlace",
+      "iterations": 10,
+      "total_ns": 6630,
+      "ns_per_op": 663,
+      "ops_per_sec": 1.5083e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Shr",
+      "iterations": 10,
+      "total_ns": 7259,
+      "ns_per_op": 725.9,
+      "ops_per_sec": 1.3776e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Shr_InPlace",
+      "iterations": 10,
+      "total_ns": 6593,
+      "ns_per_op": 659.3,
+      "ops_per_sec": 1.51676e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Neg",
+      "iterations": 10,
+      "total_ns": 3370,
+      "ns_per_op": 337,
+      "ops_per_sec": 2.96736e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Not",
+      "iterations": 10,
+      "total_ns": 4167,
+      "ns_per_op": 416.7,
+      "ops_per_sec": 2.39981e+06
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Cmp",
+      "iterations": 10,
+      "total_ns": 74,
+      "ns_per_op": 7.4,
+      "ops_per_sec": 1.35135e+08
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "ToString_10",
+      "iterations": 10,
+      "total_ns": 8.07777e+06,
+      "ns_per_op": 807777,
+      "ops_per_sec": 1237.97
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "FromString_10",
+      "iterations": 10,
+      "total_ns": 4.34169e+06,
+      "ns_per_op": 434169,
+      "ops_per_sec": 2303.25
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "MemPressure",
+      "iterations": 10,
+      "total_ns": 20667,
+      "ns_per_op": 2066.7,
+      "ops_per_sec": 483863
+    },
+    {
+      "layer": "layer2_user",
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Chained_Expr",
+      "iterations": 10,
+      "total_ns": 3.15232e+06,
+      "ns_per_op": 315232,
+      "ops_per_sec": 3172.26
+    }
+  ]
+}

@@ -1,0 +1,2435 @@
+{
+  "target": "Python 3.12 (int)",
+  "metrics": [
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Add",
+      "iterations": 25000,
+      "total_ns": 3239841,
+      "ns_per_op": 129.59364,
+      "ops_per_sec": 7716428.059278218
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Add_InPlace",
+      "iterations": 25000,
+      "total_ns": 3353005,
+      "ns_per_op": 134.1202,
+      "ops_per_sec": 7455998.425293133
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Sub",
+      "iterations": 25000,
+      "total_ns": 3305766,
+      "ns_per_op": 132.23064,
+      "ops_per_sec": 7562543.74931559
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Sub_InPlace",
+      "iterations": 25000,
+      "total_ns": 3380990,
+      "ns_per_op": 135.2396,
+      "ops_per_sec": 7394283.922756352
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Mul",
+      "iterations": 25000,
+      "total_ns": 4033967,
+      "ns_per_op": 161.35868,
+      "ops_per_sec": 6197373.453972232
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Mul_InPlace",
+      "iterations": 25000,
+      "total_ns": 4054743,
+      "ns_per_op": 162.18972,
+      "ops_per_sec": 6165618.881393963
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Div",
+      "iterations": 25000,
+      "total_ns": 4950927,
+      "ns_per_op": 198.03708,
+      "ops_per_sec": 5049559.405743611
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Div_InPlace",
+      "iterations": 25000,
+      "total_ns": 5458482,
+      "ns_per_op": 218.33928,
+      "ops_per_sec": 4580027.927178289
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Mod",
+      "iterations": 25000,
+      "total_ns": 5120335,
+      "ns_per_op": 204.8134,
+      "ops_per_sec": 4882493.040006172
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Mod_InPlace",
+      "iterations": 25000,
+      "total_ns": 5348796,
+      "ns_per_op": 213.95184,
+      "ops_per_sec": 4673949.053207488
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "And",
+      "iterations": 25000,
+      "total_ns": 3249712,
+      "ns_per_op": 129.98848,
+      "ops_per_sec": 7692989.40952306
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "And_InPlace",
+      "iterations": 25000,
+      "total_ns": 3633061,
+      "ns_per_op": 145.32244,
+      "ops_per_sec": 6881249.723029698
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Or",
+      "iterations": 25000,
+      "total_ns": 3274822,
+      "ns_per_op": 130.99288,
+      "ops_per_sec": 7634002.703047677
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Or_InPlace",
+      "iterations": 25000,
+      "total_ns": 3626688,
+      "ns_per_op": 145.06752,
+      "ops_per_sec": 6893341.8038717415
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Xor",
+      "iterations": 25000,
+      "total_ns": 3741820,
+      "ns_per_op": 149.6728,
+      "ops_per_sec": 6681240.679669252
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Xor_InPlace",
+      "iterations": 25000,
+      "total_ns": 3728502,
+      "ns_per_op": 149.14008,
+      "ops_per_sec": 6705105.696604159
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Shl",
+      "iterations": 25000,
+      "total_ns": 3230322,
+      "ns_per_op": 129.21288,
+      "ops_per_sec": 7739166.559866169
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Shl_InPlace",
+      "iterations": 25000,
+      "total_ns": 3353672,
+      "ns_per_op": 134.14688,
+      "ops_per_sec": 7454515.528054026
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Shr",
+      "iterations": 25000,
+      "total_ns": 3257711,
+      "ns_per_op": 130.30844,
+      "ops_per_sec": 7674100.004573763
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Shr_InPlace",
+      "iterations": 25000,
+      "total_ns": 3437286,
+      "ns_per_op": 137.49144,
+      "ops_per_sec": 7273180.061245995
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Neg",
+      "iterations": 25000,
+      "total_ns": 2791064,
+      "ns_per_op": 111.64256,
+      "ops_per_sec": 8957157.557118002
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Not",
+      "iterations": 25000,
+      "total_ns": 2859268,
+      "ns_per_op": 114.37072,
+      "ops_per_sec": 8743496.587238412
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Cmp",
+      "iterations": 25000,
+      "total_ns": 1887401,
+      "ns_per_op": 75.49604,
+      "ops_per_sec": 13245727.8553948
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "ToString_10",
+      "iterations": 10000,
+      "total_ns": 1945882,
+      "ns_per_op": 194.5882,
+      "ops_per_sec": 5139057.764037079
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "FromString_10",
+      "iterations": 10000,
+      "total_ns": 2111159,
+      "ns_per_op": 211.1159,
+      "ops_per_sec": 4736734.656177009
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "MemPressure",
+      "iterations": 25000,
+      "total_ns": 5816498,
+      "ns_per_op": 232.65992,
+      "ops_per_sec": 4298118.902473619
+    },
+    {
+      "tier": "small",
+      "bits": 64,
+      "operation": "Chained_Expr",
+      "iterations": 25000,
+      "total_ns": 6078831,
+      "ns_per_op": 243.15324,
+      "ops_per_sec": 4112632.8400970516
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Add",
+      "iterations": 25000,
+      "total_ns": 3359044,
+      "ns_per_op": 134.36176,
+      "ops_per_sec": 7442593.785612811
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Add_InPlace",
+      "iterations": 25000,
+      "total_ns": 3465283,
+      "ns_per_op": 138.61132,
+      "ops_per_sec": 7214417.985486322
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Sub",
+      "iterations": 25000,
+      "total_ns": 3391859,
+      "ns_per_op": 135.67436,
+      "ops_per_sec": 7370589.402448628
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Sub_InPlace",
+      "iterations": 25000,
+      "total_ns": 3475171,
+      "ns_per_op": 139.00684,
+      "ops_per_sec": 7193890.602793359
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Mul",
+      "iterations": 25000,
+      "total_ns": 4416893,
+      "ns_per_op": 176.67572,
+      "ops_per_sec": 5660087.305714673
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Mul_InPlace",
+      "iterations": 25000,
+      "total_ns": 4840685,
+      "ns_per_op": 193.6274,
+      "ops_per_sec": 5164558.321807761
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Div",
+      "iterations": 25000,
+      "total_ns": 5716258,
+      "ns_per_op": 228.65032,
+      "ops_per_sec": 4373490.489757461
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Div_InPlace",
+      "iterations": 25000,
+      "total_ns": 6092035,
+      "ns_per_op": 243.6814,
+      "ops_per_sec": 4103719.0364139406
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Mod",
+      "iterations": 25000,
+      "total_ns": 5487537,
+      "ns_per_op": 219.50148,
+      "ops_per_sec": 4555777.938262649
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Mod_InPlace",
+      "iterations": 25000,
+      "total_ns": 5900036,
+      "ns_per_op": 236.00144,
+      "ops_per_sec": 4237262.281111505
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "And",
+      "iterations": 25000,
+      "total_ns": 3622043,
+      "ns_per_op": 144.88172,
+      "ops_per_sec": 6902182.000600214
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "And_InPlace",
+      "iterations": 25000,
+      "total_ns": 3726248,
+      "ns_per_op": 149.04992,
+      "ops_per_sec": 6709161.601696935
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Or",
+      "iterations": 25000,
+      "total_ns": 3771172,
+      "ns_per_op": 150.84688,
+      "ops_per_sec": 6629238.867916923
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Or_InPlace",
+      "iterations": 25000,
+      "total_ns": 3746191,
+      "ns_per_op": 149.84764,
+      "ops_per_sec": 6673445.107310332
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Xor",
+      "iterations": 25000,
+      "total_ns": 3853172,
+      "ns_per_op": 154.12688,
+      "ops_per_sec": 6488160.9230005825
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Xor_InPlace",
+      "iterations": 25000,
+      "total_ns": 3862079,
+      "ns_per_op": 154.48316,
+      "ops_per_sec": 6473197.466960153
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Shl",
+      "iterations": 25000,
+      "total_ns": 3251026,
+      "ns_per_op": 130.04104,
+      "ops_per_sec": 7689880.056326834
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Shl_InPlace",
+      "iterations": 25000,
+      "total_ns": 3353603,
+      "ns_per_op": 134.14412,
+      "ops_per_sec": 7454668.903862502
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Shr",
+      "iterations": 25000,
+      "total_ns": 3281933,
+      "ns_per_op": 131.27732,
+      "ops_per_sec": 7617462.026190054
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Shr_InPlace",
+      "iterations": 25000,
+      "total_ns": 3473029,
+      "ns_per_op": 138.92116,
+      "ops_per_sec": 7198327.454219357
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Neg",
+      "iterations": 25000,
+      "total_ns": 2860027,
+      "ns_per_op": 114.40108,
+      "ops_per_sec": 8741176.21966506
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Not",
+      "iterations": 25000,
+      "total_ns": 3024638,
+      "ns_per_op": 120.98552,
+      "ops_per_sec": 8265451.931768363
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Cmp",
+      "iterations": 25000,
+      "total_ns": 1914123,
+      "ns_per_op": 76.56492,
+      "ops_per_sec": 13060811.661528543
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "ToString_10",
+      "iterations": 10000,
+      "total_ns": 2504602,
+      "ns_per_op": 250.4602,
+      "ops_per_sec": 3992650.3292738725
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "FromString_10",
+      "iterations": 10000,
+      "total_ns": 2656825,
+      "ns_per_op": 265.6825,
+      "ops_per_sec": 3763891.1106301695
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "MemPressure",
+      "iterations": 25000,
+      "total_ns": 5861424,
+      "ns_per_op": 234.45696,
+      "ops_per_sec": 4265175.151976721
+    },
+    {
+      "tier": "small",
+      "bits": 128,
+      "operation": "Chained_Expr",
+      "iterations": 25000,
+      "total_ns": 7108809,
+      "ns_per_op": 284.35236,
+      "ops_per_sec": 3516763.4972327994
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Add",
+      "iterations": 25000,
+      "total_ns": 3343488,
+      "ns_per_op": 133.73952,
+      "ops_per_sec": 7477221.392749129
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Add_InPlace",
+      "iterations": 25000,
+      "total_ns": 3690693,
+      "ns_per_op": 147.62772,
+      "ops_per_sec": 6773795.598821143
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Sub",
+      "iterations": 25000,
+      "total_ns": 3379100,
+      "ns_per_op": 135.164,
+      "ops_per_sec": 7398419.697552603
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Sub_InPlace",
+      "iterations": 25000,
+      "total_ns": 3692040,
+      "ns_per_op": 147.6816,
+      "ops_per_sec": 6771324.254341773
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Mul",
+      "iterations": 25000,
+      "total_ns": 6048128,
+      "ns_per_op": 241.92512,
+      "ops_per_sec": 4133510.401896256
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Mul_InPlace",
+      "iterations": 25000,
+      "total_ns": 6217754,
+      "ns_per_op": 248.71016,
+      "ops_per_sec": 4020744.4681793456
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Div",
+      "iterations": 25000,
+      "total_ns": 7289308,
+      "ns_per_op": 291.57232,
+      "ops_per_sec": 3429680.842132065
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Div_InPlace",
+      "iterations": 25000,
+      "total_ns": 7402900,
+      "ns_per_op": 296.116,
+      "ops_per_sec": 3377054.9379297304
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Mod",
+      "iterations": 25000,
+      "total_ns": 6736644,
+      "ns_per_op": 269.46576,
+      "ops_per_sec": 3711046.6279649036
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Mod_InPlace",
+      "iterations": 25000,
+      "total_ns": 7200011,
+      "ns_per_op": 288.00044,
+      "ops_per_sec": 3472216.9174463763
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "And",
+      "iterations": 25000,
+      "total_ns": 3455933,
+      "ns_per_op": 138.23732,
+      "ops_per_sec": 7233936.537542828
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "And_InPlace",
+      "iterations": 25000,
+      "total_ns": 3894894,
+      "ns_per_op": 155.79576,
+      "ops_per_sec": 6418659.91731739
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Or",
+      "iterations": 25000,
+      "total_ns": 3510859,
+      "ns_per_op": 140.43436,
+      "ops_per_sec": 7120764.462486247
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Or_InPlace",
+      "iterations": 25000,
+      "total_ns": 3844491,
+      "ns_per_op": 153.77964,
+      "ops_per_sec": 6502811.425491697
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Xor",
+      "iterations": 25000,
+      "total_ns": 3730895,
+      "ns_per_op": 149.2358,
+      "ops_per_sec": 6700805.034716871
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Xor_InPlace",
+      "iterations": 25000,
+      "total_ns": 3936951,
+      "ns_per_op": 157.47804,
+      "ops_per_sec": 6350091.733425181
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Shl",
+      "iterations": 25000,
+      "total_ns": 3079119,
+      "ns_per_op": 123.16476,
+      "ops_per_sec": 8119205.525996234
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Shl_InPlace",
+      "iterations": 25000,
+      "total_ns": 3406675,
+      "ns_per_op": 136.267,
+      "ops_per_sec": 7338533.90769592
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Shr",
+      "iterations": 25000,
+      "total_ns": 3163101,
+      "ns_per_op": 126.52404,
+      "ops_per_sec": 7903636.336620297
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Shr_InPlace",
+      "iterations": 25000,
+      "total_ns": 3589564,
+      "ns_per_op": 143.58256,
+      "ops_per_sec": 6964634.14498251
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Neg",
+      "iterations": 25000,
+      "total_ns": 2579676,
+      "ns_per_op": 103.18704,
+      "ops_per_sec": 9691139.50744202
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Not",
+      "iterations": 25000,
+      "total_ns": 2831083,
+      "ns_per_op": 113.24332,
+      "ops_per_sec": 8830542.94063438
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Cmp",
+      "iterations": 25000,
+      "total_ns": 1931586,
+      "ns_per_op": 77.26344,
+      "ops_per_sec": 12942732.034711372
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "ToString_10",
+      "iterations": 10000,
+      "total_ns": 3800709,
+      "ns_per_op": 380.0709,
+      "ops_per_sec": 2631088.041731161
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "FromString_10",
+      "iterations": 10000,
+      "total_ns": 3913376,
+      "ns_per_op": 391.3376,
+      "ops_per_sec": 2555338.4085761243
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "MemPressure",
+      "iterations": 25000,
+      "total_ns": 6245571,
+      "ns_per_op": 249.82284,
+      "ops_per_sec": 4002836.5701070405
+    },
+    {
+      "tier": "small",
+      "bits": 256,
+      "operation": "Chained_Expr",
+      "iterations": 25000,
+      "total_ns": 9159061,
+      "ns_per_op": 366.36244,
+      "ops_per_sec": 2729537.4493083954
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Add",
+      "iterations": 2000,
+      "total_ns": 268795,
+      "ns_per_op": 134.3975,
+      "ops_per_sec": 7440614.594765527
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Add_InPlace",
+      "iterations": 2000,
+      "total_ns": 294074,
+      "ns_per_op": 147.037,
+      "ops_per_sec": 6801009.269775635
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Sub",
+      "iterations": 2000,
+      "total_ns": 266332,
+      "ns_per_op": 133.166,
+      "ops_per_sec": 7509424.327531052
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Sub_InPlace",
+      "iterations": 2000,
+      "total_ns": 293037,
+      "ns_per_op": 146.5185,
+      "ops_per_sec": 6825076.696799381
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Mul",
+      "iterations": 2000,
+      "total_ns": 957978,
+      "ns_per_op": 478.989,
+      "ops_per_sec": 2087730.6159431636
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Mul_InPlace",
+      "iterations": 2000,
+      "total_ns": 955163,
+      "ns_per_op": 477.5815,
+      "ops_per_sec": 2093883.4523531585
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Div",
+      "iterations": 2000,
+      "total_ns": 821609,
+      "ns_per_op": 410.8045,
+      "ops_per_sec": 2434247.9208479947
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Div_InPlace",
+      "iterations": 2000,
+      "total_ns": 857237,
+      "ns_per_op": 428.6185,
+      "ops_per_sec": 2333077.0837003067
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Mod",
+      "iterations": 2000,
+      "total_ns": 805553,
+      "ns_per_op": 402.7765,
+      "ops_per_sec": 2482766.4970523356
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Mod_InPlace",
+      "iterations": 2000,
+      "total_ns": 841684,
+      "ns_per_op": 420.842,
+      "ops_per_sec": 2376188.688391368
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "And",
+      "iterations": 2000,
+      "total_ns": 262313,
+      "ns_per_op": 131.1565,
+      "ops_per_sec": 7624479.152767876
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "And_InPlace",
+      "iterations": 2000,
+      "total_ns": 297943,
+      "ns_per_op": 148.9715,
+      "ops_per_sec": 6712693.367523318
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Or",
+      "iterations": 2000,
+      "total_ns": 262906,
+      "ns_per_op": 131.453,
+      "ops_per_sec": 7607281.6900337
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Or_InPlace",
+      "iterations": 2000,
+      "total_ns": 291520,
+      "ns_per_op": 145.76,
+      "ops_per_sec": 6860592.75521405
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Xor",
+      "iterations": 2000,
+      "total_ns": 266036,
+      "ns_per_op": 133.018,
+      "ops_per_sec": 7517779.548632516
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Xor_InPlace",
+      "iterations": 2000,
+      "total_ns": 301518,
+      "ns_per_op": 150.759,
+      "ops_per_sec": 6633103.16465352
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Shl",
+      "iterations": 2000,
+      "total_ns": 240851,
+      "ns_per_op": 120.4255,
+      "ops_per_sec": 8303889.126472384
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Shl_InPlace",
+      "iterations": 2000,
+      "total_ns": 269202,
+      "ns_per_op": 134.601,
+      "ops_per_sec": 7429365.309321624
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Shr",
+      "iterations": 2000,
+      "total_ns": 246018,
+      "ns_per_op": 123.009,
+      "ops_per_sec": 8129486.460340301
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Shr_InPlace",
+      "iterations": 2000,
+      "total_ns": 285109,
+      "ns_per_op": 142.5545,
+      "ops_per_sec": 7014860.982992469
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Neg",
+      "iterations": 2000,
+      "total_ns": 204981,
+      "ns_per_op": 102.4905,
+      "ops_per_sec": 9757001.868465858
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Not",
+      "iterations": 2000,
+      "total_ns": 237777,
+      "ns_per_op": 118.8885,
+      "ops_per_sec": 8411242.466680966
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Cmp",
+      "iterations": 2000,
+      "total_ns": 140407,
+      "ns_per_op": 70.2035,
+      "ops_per_sec": 14244304.058914442
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "ToString_10",
+      "iterations": 1000,
+      "total_ns": 840497,
+      "ns_per_op": 840.497,
+      "ops_per_sec": 1189772.2418997332
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "FromString_10",
+      "iterations": 1000,
+      "total_ns": 759590,
+      "ns_per_op": 759.59,
+      "ops_per_sec": 1316499.6906225728
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "MemPressure",
+      "iterations": 2000,
+      "total_ns": 507887,
+      "ns_per_op": 253.9435,
+      "ops_per_sec": 3937883.8206136404
+    },
+    {
+      "tier": "medium",
+      "bits": 512,
+      "operation": "Chained_Expr",
+      "iterations": 2000,
+      "total_ns": 1471718,
+      "ns_per_op": 735.859,
+      "ops_per_sec": 1358955.995645905
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Add",
+      "iterations": 2000,
+      "total_ns": 307091,
+      "ns_per_op": 153.5455,
+      "ops_per_sec": 6512727.4977124045
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Add_InPlace",
+      "iterations": 2000,
+      "total_ns": 338257,
+      "ns_per_op": 169.1285,
+      "ops_per_sec": 5912664.039472945
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Sub",
+      "iterations": 2000,
+      "total_ns": 307517,
+      "ns_per_op": 153.7585,
+      "ops_per_sec": 6503705.486200763
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Sub_InPlace",
+      "iterations": 2000,
+      "total_ns": 334887,
+      "ns_per_op": 167.4435,
+      "ops_per_sec": 5972163.744785555
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Mul",
+      "iterations": 2000,
+      "total_ns": 2297585,
+      "ns_per_op": 1148.7925,
+      "ops_per_sec": 870479.2205729058
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Mul_InPlace",
+      "iterations": 2000,
+      "total_ns": 2319049,
+      "ns_per_op": 1159.5245,
+      "ops_per_sec": 862422.484389075
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Div",
+      "iterations": 2000,
+      "total_ns": 1782327,
+      "ns_per_op": 891.1635,
+      "ops_per_sec": 1122128.5431910083
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Div_InPlace",
+      "iterations": 2000,
+      "total_ns": 1814328,
+      "ns_per_op": 907.164,
+      "ops_per_sec": 1102336.5124718354
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Mod",
+      "iterations": 2000,
+      "total_ns": 1761401,
+      "ns_per_op": 880.7005,
+      "ops_per_sec": 1135459.784569215
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Mod_InPlace",
+      "iterations": 2000,
+      "total_ns": 1802494,
+      "ns_per_op": 901.247,
+      "ops_per_sec": 1109573.7350582026
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "And",
+      "iterations": 2000,
+      "total_ns": 288277,
+      "ns_per_op": 144.1385,
+      "ops_per_sec": 6937771.657121449
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "And_InPlace",
+      "iterations": 2000,
+      "total_ns": 326946,
+      "ns_per_op": 163.473,
+      "ops_per_sec": 6117218.133881436
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Or",
+      "iterations": 2000,
+      "total_ns": 275536,
+      "ns_per_op": 137.768,
+      "ops_per_sec": 7258579.641135823
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Or_InPlace",
+      "iterations": 2000,
+      "total_ns": 308461,
+      "ns_per_op": 154.2305,
+      "ops_per_sec": 6483801.842048103
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Xor",
+      "iterations": 2000,
+      "total_ns": 279258,
+      "ns_per_op": 139.629,
+      "ops_per_sec": 7161836.008279082
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Xor_InPlace",
+      "iterations": 2000,
+      "total_ns": 312278,
+      "ns_per_op": 156.139,
+      "ops_per_sec": 6404549.792172359
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Shl",
+      "iterations": 2000,
+      "total_ns": 279314,
+      "ns_per_op": 139.657,
+      "ops_per_sec": 7160400.123158882
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Shl_InPlace",
+      "iterations": 2000,
+      "total_ns": 310074,
+      "ns_per_op": 155.037,
+      "ops_per_sec": 6450073.208330914
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Shr",
+      "iterations": 2000,
+      "total_ns": 284314,
+      "ns_per_op": 142.157,
+      "ops_per_sec": 7034475.966712859
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Shr_InPlace",
+      "iterations": 2000,
+      "total_ns": 326277,
+      "ns_per_op": 163.1385,
+      "ops_per_sec": 6129760.908675757
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Neg",
+      "iterations": 2000,
+      "total_ns": 203092,
+      "ns_per_op": 101.546,
+      "ops_per_sec": 9847753.727374787
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Not",
+      "iterations": 2000,
+      "total_ns": 270203,
+      "ns_per_op": 135.1015,
+      "ops_per_sec": 7401842.318553088
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Cmp",
+      "iterations": 2000,
+      "total_ns": 140110,
+      "ns_per_op": 70.055,
+      "ops_per_sec": 14274498.608236386
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "ToString_10",
+      "iterations": 1000,
+      "total_ns": 2535584,
+      "ns_per_op": 2535.584,
+      "ops_per_sec": 394386.4608705529
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "FromString_10",
+      "iterations": 1000,
+      "total_ns": 2008827,
+      "ns_per_op": 2008.827,
+      "ops_per_sec": 497802.9466947627
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "MemPressure",
+      "iterations": 2000,
+      "total_ns": 595424,
+      "ns_per_op": 297.712,
+      "ops_per_sec": 3358950.9324447787
+    },
+    {
+      "tier": "medium",
+      "bits": 1024,
+      "operation": "Chained_Expr",
+      "iterations": 2000,
+      "total_ns": 3343118,
+      "ns_per_op": 1671.559,
+      "ops_per_sec": 598243.9148124595
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Add",
+      "iterations": 1000,
+      "total_ns": 197648,
+      "ns_per_op": 197.648,
+      "ops_per_sec": 5059499.716668016
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Add_InPlace",
+      "iterations": 1000,
+      "total_ns": 214647,
+      "ns_per_op": 214.647,
+      "ops_per_sec": 4658811.909786766
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Sub",
+      "iterations": 1000,
+      "total_ns": 196777,
+      "ns_per_op": 196.777,
+      "ops_per_sec": 5081894.733632487
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Sub_InPlace",
+      "iterations": 1000,
+      "total_ns": 211576,
+      "ns_per_op": 211.576,
+      "ops_per_sec": 4726434.000075623
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Mul",
+      "iterations": 1000,
+      "total_ns": 3672784,
+      "ns_per_op": 3672.784,
+      "ops_per_sec": 272273.0223176751
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Mul_InPlace",
+      "iterations": 1000,
+      "total_ns": 3724895,
+      "ns_per_op": 3724.895,
+      "ops_per_sec": 268463.94327893807
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Div",
+      "iterations": 1000,
+      "total_ns": 2617936,
+      "ns_per_op": 2617.936,
+      "ops_per_sec": 381980.3081511542
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Div_InPlace",
+      "iterations": 1000,
+      "total_ns": 2628714,
+      "ns_per_op": 2628.714,
+      "ops_per_sec": 380414.14927603386
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Mod",
+      "iterations": 1000,
+      "total_ns": 2607028,
+      "ns_per_op": 2607.028,
+      "ops_per_sec": 383578.54230948037
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Mod_InPlace",
+      "iterations": 1000,
+      "total_ns": 2622638,
+      "ns_per_op": 2622.638,
+      "ops_per_sec": 381295.47425149794
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "And",
+      "iterations": 1000,
+      "total_ns": 171278,
+      "ns_per_op": 171.278,
+      "ops_per_sec": 5838461.448639055
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "And_InPlace",
+      "iterations": 1000,
+      "total_ns": 187758,
+      "ns_per_op": 187.758,
+      "ops_per_sec": 5326004.750796238
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Or",
+      "iterations": 1000,
+      "total_ns": 145759,
+      "ns_per_op": 145.759,
+      "ops_per_sec": 6860639.823269919
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Or_InPlace",
+      "iterations": 1000,
+      "total_ns": 159942,
+      "ns_per_op": 159.942,
+      "ops_per_sec": 6252266.446586887
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Xor",
+      "iterations": 1000,
+      "total_ns": 147370,
+      "ns_per_op": 147.37,
+      "ops_per_sec": 6785641.582411617
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Xor_InPlace",
+      "iterations": 1000,
+      "total_ns": 165575,
+      "ns_per_op": 165.575,
+      "ops_per_sec": 6039559.11218481
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Shl",
+      "iterations": 1000,
+      "total_ns": 183332,
+      "ns_per_op": 183.332,
+      "ops_per_sec": 5454585.1242554495
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Shl_InPlace",
+      "iterations": 1000,
+      "total_ns": 200963,
+      "ns_per_op": 200.963,
+      "ops_per_sec": 4976040.365639446
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Shr",
+      "iterations": 1000,
+      "total_ns": 184870,
+      "ns_per_op": 184.87,
+      "ops_per_sec": 5409206.469410937
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Shr_InPlace",
+      "iterations": 1000,
+      "total_ns": 207555,
+      "ns_per_op": 207.555,
+      "ops_per_sec": 4818000.048180001
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Neg",
+      "iterations": 1000,
+      "total_ns": 104204,
+      "ns_per_op": 104.204,
+      "ops_per_sec": 9596560.592683582
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Not",
+      "iterations": 1000,
+      "total_ns": 171073,
+      "ns_per_op": 171.073,
+      "ops_per_sec": 5845457.787026591
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Cmp",
+      "iterations": 1000,
+      "total_ns": 68111,
+      "ns_per_op": 68.111,
+      "ops_per_sec": 14681916.28371335
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "ToString_10",
+      "iterations": 500,
+      "total_ns": 4545855,
+      "ns_per_op": 9091.71,
+      "ops_per_sec": 109990.3098537019
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "FromString_10",
+      "iterations": 500,
+      "total_ns": 3220118,
+      "ns_per_op": 6440.236,
+      "ops_per_sec": 155273.8129472274
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "MemPressure",
+      "iterations": 1000,
+      "total_ns": 391721,
+      "ns_per_op": 391.721,
+      "ops_per_sec": 2552837.351073851
+    },
+    {
+      "tier": "medium",
+      "bits": 2048,
+      "operation": "Chained_Expr",
+      "iterations": 1000,
+      "total_ns": 5204667,
+      "ns_per_op": 5204.667,
+      "ops_per_sec": 192135.2509199916
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Add",
+      "iterations": 500,
+      "total_ns": 148610,
+      "ns_per_op": 297.22,
+      "ops_per_sec": 3364511.136531862
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Add_InPlace",
+      "iterations": 500,
+      "total_ns": 161463,
+      "ns_per_op": 322.926,
+      "ops_per_sec": 3096684.689371559
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Sub",
+      "iterations": 500,
+      "total_ns": 147703,
+      "ns_per_op": 295.406,
+      "ops_per_sec": 3385171.5943481177
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Sub_InPlace",
+      "iterations": 500,
+      "total_ns": 158943,
+      "ns_per_op": 317.886,
+      "ops_per_sec": 3145781.821156012
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Mul",
+      "iterations": 500,
+      "total_ns": 6363774,
+      "ns_per_op": 12727.548,
+      "ops_per_sec": 78569.72922042801
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Mul_InPlace",
+      "iterations": 500,
+      "total_ns": 6380924,
+      "ns_per_op": 12761.848,
+      "ops_per_sec": 78358.55747537504
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Div",
+      "iterations": 500,
+      "total_ns": 4500133,
+      "ns_per_op": 9000.266,
+      "ops_per_sec": 111107.82725754994
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Div_InPlace",
+      "iterations": 500,
+      "total_ns": 4506038,
+      "ns_per_op": 9012.076,
+      "ops_per_sec": 110962.22446415233
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Mod",
+      "iterations": 500,
+      "total_ns": 4490985,
+      "ns_per_op": 8981.97,
+      "ops_per_sec": 111334.1505259982
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Mod_InPlace",
+      "iterations": 500,
+      "total_ns": 4497094,
+      "ns_per_op": 8994.188,
+      "ops_per_sec": 111182.91056402201
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "And",
+      "iterations": 500,
+      "total_ns": 113444,
+      "ns_per_op": 226.888,
+      "ops_per_sec": 4407460.949895984
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "And_InPlace",
+      "iterations": 500,
+      "total_ns": 121463,
+      "ns_per_op": 242.926,
+      "ops_per_sec": 4116479.9156944915
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Or",
+      "iterations": 500,
+      "total_ns": 90259,
+      "ns_per_op": 180.518,
+      "ops_per_sec": 5539613.778127389
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Or_InPlace",
+      "iterations": 500,
+      "total_ns": 106869,
+      "ns_per_op": 213.738,
+      "ops_per_sec": 4678625.232761606
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Xor",
+      "iterations": 500,
+      "total_ns": 90240,
+      "ns_per_op": 180.48,
+      "ops_per_sec": 5540780.141843972
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Xor_InPlace",
+      "iterations": 500,
+      "total_ns": 107925,
+      "ns_per_op": 215.85,
+      "ops_per_sec": 4632846.88441047
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Shl",
+      "iterations": 500,
+      "total_ns": 143332,
+      "ns_per_op": 286.664,
+      "ops_per_sec": 3488404.5432980773
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Shl_InPlace",
+      "iterations": 500,
+      "total_ns": 159907,
+      "ns_per_op": 319.814,
+      "ops_per_sec": 3126817.4626501654
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Shr",
+      "iterations": 500,
+      "total_ns": 145259,
+      "ns_per_op": 290.518,
+      "ops_per_sec": 3442127.510171487
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Shr_InPlace",
+      "iterations": 500,
+      "total_ns": 164352,
+      "ns_per_op": 328.704,
+      "ops_per_sec": 3042250.7788161994
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Neg",
+      "iterations": 500,
+      "total_ns": 65203,
+      "ns_per_op": 130.406,
+      "ops_per_sec": 7668358.817845805
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Not",
+      "iterations": 500,
+      "total_ns": 132000,
+      "ns_per_op": 264.0,
+      "ops_per_sec": 3787878.787878788
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Cmp",
+      "iterations": 500,
+      "total_ns": 34240,
+      "ns_per_op": 68.48,
+      "ops_per_sec": 14602803.738317758
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "ToString_10",
+      "iterations": 200,
+      "total_ns": 6916347,
+      "ns_per_op": 34581.735,
+      "ops_per_sec": 28916.99910371761
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "FromString_10",
+      "iterations": 200,
+      "total_ns": 4625928,
+      "ns_per_op": 23129.64,
+      "ops_per_sec": 43234.56828554184
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "MemPressure",
+      "iterations": 500,
+      "total_ns": 313202,
+      "ns_per_op": 626.404,
+      "ops_per_sec": 1596413.8160037291
+    },
+    {
+      "tier": "medium",
+      "bits": 4096,
+      "operation": "Chained_Expr",
+      "iterations": 500,
+      "total_ns": 7905714,
+      "ns_per_op": 15811.428,
+      "ops_per_sec": 63245.39440713388
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Add",
+      "iterations": 30,
+      "total_ns": 28500,
+      "ns_per_op": 950.0,
+      "ops_per_sec": 1052631.5789473683
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Add_InPlace",
+      "iterations": 30,
+      "total_ns": 27776,
+      "ns_per_op": 925.8666666666667,
+      "ops_per_sec": 1080069.124423963
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Sub",
+      "iterations": 30,
+      "total_ns": 27611,
+      "ns_per_op": 920.3666666666667,
+      "ops_per_sec": 1086523.4870160443
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Sub_InPlace",
+      "iterations": 30,
+      "total_ns": 26981,
+      "ns_per_op": 899.3666666666667,
+      "ops_per_sec": 1111893.5547236945
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Mul",
+      "iterations": 20,
+      "total_ns": 2585713,
+      "ns_per_op": 129285.65,
+      "ops_per_sec": 7734.810475872612
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Mul_InPlace",
+      "iterations": 20,
+      "total_ns": 2588011,
+      "ns_per_op": 129400.55,
+      "ops_per_sec": 7727.942423737766
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Div",
+      "iterations": 20,
+      "total_ns": 1922105,
+      "ns_per_op": 96105.25,
+      "ops_per_sec": 10405.25881780652
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Div_InPlace",
+      "iterations": 20,
+      "total_ns": 1916530,
+      "ns_per_op": 95826.5,
+      "ops_per_sec": 10435.526707121726
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Mod",
+      "iterations": 20,
+      "total_ns": 2247456,
+      "ns_per_op": 112372.8,
+      "ops_per_sec": 8898.950635741034
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Mod_InPlace",
+      "iterations": 20,
+      "total_ns": 2247955,
+      "ns_per_op": 112397.75,
+      "ops_per_sec": 8896.975250839096
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "And",
+      "iterations": 30,
+      "total_ns": 18574,
+      "ns_per_op": 619.1333333333333,
+      "ops_per_sec": 1615160.9777107786
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "And_InPlace",
+      "iterations": 30,
+      "total_ns": 18000,
+      "ns_per_op": 600.0,
+      "ops_per_sec": 1666666.6666666667
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Or",
+      "iterations": 30,
+      "total_ns": 10407,
+      "ns_per_op": 346.9,
+      "ops_per_sec": 2882675.122513693
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Or_InPlace",
+      "iterations": 30,
+      "total_ns": 10370,
+      "ns_per_op": 345.6666666666667,
+      "ops_per_sec": 2892960.462873674
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Xor",
+      "iterations": 30,
+      "total_ns": 10797,
+      "ns_per_op": 359.9,
+      "ops_per_sec": 2778549.5971103082
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Xor_InPlace",
+      "iterations": 30,
+      "total_ns": 10536,
+      "ns_per_op": 351.2,
+      "ops_per_sec": 2847380.410022779
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Shl",
+      "iterations": 30,
+      "total_ns": 26778,
+      "ns_per_op": 892.6,
+      "ops_per_sec": 1120322.6529240422
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Shl_InPlace",
+      "iterations": 30,
+      "total_ns": 26686,
+      "ns_per_op": 889.5333333333333,
+      "ops_per_sec": 1124184.9658997227
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Shr",
+      "iterations": 30,
+      "total_ns": 26889,
+      "ns_per_op": 896.3,
+      "ops_per_sec": 1115697.8690170702
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Shr_InPlace",
+      "iterations": 30,
+      "total_ns": 27037,
+      "ns_per_op": 901.2333333333333,
+      "ops_per_sec": 1109590.5610829603
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Neg",
+      "iterations": 30,
+      "total_ns": 7703,
+      "ns_per_op": 256.76666666666665,
+      "ops_per_sec": 3894586.5247306246
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Not",
+      "iterations": 30,
+      "total_ns": 25259,
+      "ns_per_op": 841.9666666666667,
+      "ops_per_sec": 1187695.4748802406
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Cmp",
+      "iterations": 30,
+      "total_ns": 2667,
+      "ns_per_op": 88.9,
+      "ops_per_sec": 11248593.92575928
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "ToString_10",
+      "iterations": 10,
+      "total_ns": 5452055,
+      "ns_per_op": 545205.5,
+      "ops_per_sec": 1834.170785144317
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "FromString_10",
+      "iterations": 10,
+      "total_ns": 3433099,
+      "ns_per_op": 343309.9,
+      "ops_per_sec": 2912.8201662696006
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "MemPressure",
+      "iterations": 20,
+      "total_ns": 38944,
+      "ns_per_op": 1947.2,
+      "ops_per_sec": 513557.9293344289
+    },
+    {
+      "tier": "large",
+      "bits": 16384,
+      "operation": "Chained_Expr",
+      "iterations": 20,
+      "total_ns": 2963583,
+      "ns_per_op": 148179.15,
+      "ops_per_sec": 6748.5877736510165
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Add",
+      "iterations": 20,
+      "total_ns": 32611,
+      "ns_per_op": 1630.55,
+      "ops_per_sec": 613289.994173745
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Add_InPlace",
+      "iterations": 20,
+      "total_ns": 31944,
+      "ns_per_op": 1597.2,
+      "ops_per_sec": 626095.6674179814
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Sub",
+      "iterations": 20,
+      "total_ns": 31759,
+      "ns_per_op": 1587.95,
+      "ops_per_sec": 629742.7500865896
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Sub_InPlace",
+      "iterations": 20,
+      "total_ns": 31352,
+      "ns_per_op": 1567.6,
+      "ops_per_sec": 637917.8361826997
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Mul",
+      "iterations": 10,
+      "total_ns": 3803764,
+      "ns_per_op": 380376.4,
+      "ops_per_sec": 2628.97487856765
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Mul_InPlace",
+      "iterations": 10,
+      "total_ns": 3802931,
+      "ns_per_op": 380293.1,
+      "ops_per_sec": 2629.550733368552
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Div",
+      "iterations": 10,
+      "total_ns": 2699509,
+      "ns_per_op": 269950.9,
+      "ops_per_sec": 3704.3773515850476
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Div_InPlace",
+      "iterations": 10,
+      "total_ns": 2704695,
+      "ns_per_op": 270469.5,
+      "ops_per_sec": 3697.274554062473
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Mod",
+      "iterations": 10,
+      "total_ns": 5595592,
+      "ns_per_op": 559559.2,
+      "ops_per_sec": 1787.121005248417
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Mod_InPlace",
+      "iterations": 10,
+      "total_ns": 5595926,
+      "ns_per_op": 559592.6,
+      "ops_per_sec": 1787.0143386456505
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "And",
+      "iterations": 20,
+      "total_ns": 18556,
+      "ns_per_op": 927.8,
+      "ops_per_sec": 1077818.4953653805
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "And_InPlace",
+      "iterations": 20,
+      "total_ns": 18371,
+      "ns_per_op": 918.55,
+      "ops_per_sec": 1088672.3640520386
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Or",
+      "iterations": 20,
+      "total_ns": 9371,
+      "ns_per_op": 468.55,
+      "ops_per_sec": 2134243.9440828087
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Or_InPlace",
+      "iterations": 20,
+      "total_ns": 9462,
+      "ns_per_op": 473.1,
+      "ops_per_sec": 2113718.030014796
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Xor",
+      "iterations": 20,
+      "total_ns": 9333,
+      "ns_per_op": 466.65,
+      "ops_per_sec": 2142933.6762027214
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Xor_InPlace",
+      "iterations": 20,
+      "total_ns": 9574,
+      "ns_per_op": 478.7,
+      "ops_per_sec": 2088991.0173386254
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Shl",
+      "iterations": 20,
+      "total_ns": 31185,
+      "ns_per_op": 1559.25,
+      "ops_per_sec": 641333.974667308
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Shl_InPlace",
+      "iterations": 20,
+      "total_ns": 30907,
+      "ns_per_op": 1545.35,
+      "ops_per_sec": 647102.5981169314
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Shr",
+      "iterations": 20,
+      "total_ns": 31092,
+      "ns_per_op": 1554.6,
+      "ops_per_sec": 643252.2835456065
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Shr_InPlace",
+      "iterations": 20,
+      "total_ns": 31074,
+      "ns_per_op": 1553.7,
+      "ops_per_sec": 643624.8954109545
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Neg",
+      "iterations": 20,
+      "total_ns": 6111,
+      "ns_per_op": 305.55,
+      "ops_per_sec": 3272786.777941417
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Not",
+      "iterations": 20,
+      "total_ns": 29130,
+      "ns_per_op": 1456.5,
+      "ops_per_sec": 686577.4116031582
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Cmp",
+      "iterations": 20,
+      "total_ns": 1851,
+      "ns_per_op": 92.55,
+      "ops_per_sec": 10804970.286331713
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "ToString_10",
+      "iterations": 10,
+      "total_ns": 11998329,
+      "ns_per_op": 1199832.9,
+      "ops_per_sec": 833.4493911610525
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "FromString_10",
+      "iterations": 10,
+      "total_ns": 5117224,
+      "ns_per_op": 511722.4,
+      "ops_per_sec": 1954.1845344272597
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "MemPressure",
+      "iterations": 10,
+      "total_ns": 33315,
+      "ns_per_op": 3331.5,
+      "ops_per_sec": 300165.09079994
+    },
+    {
+      "tier": "large",
+      "bits": 32768,
+      "operation": "Chained_Expr",
+      "iterations": 10,
+      "total_ns": 4489559,
+      "ns_per_op": 448955.9,
+      "ops_per_sec": 2227.3902626070844
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Add",
+      "iterations": 10,
+      "total_ns": 31000,
+      "ns_per_op": 3100.0,
+      "ops_per_sec": 322580.6451612903
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Add_InPlace",
+      "iterations": 10,
+      "total_ns": 29926,
+      "ns_per_op": 2992.6,
+      "ops_per_sec": 334157.5887188398
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Sub",
+      "iterations": 10,
+      "total_ns": 30129,
+      "ns_per_op": 3012.9,
+      "ops_per_sec": 331906.1369444721
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Sub_InPlace",
+      "iterations": 10,
+      "total_ns": 29667,
+      "ns_per_op": 2966.7,
+      "ops_per_sec": 337074.8643273671
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Mul",
+      "iterations": 10,
+      "total_ns": 12141662,
+      "ns_per_op": 1214166.2,
+      "ops_per_sec": 823.6104744144583
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Mul_InPlace",
+      "iterations": 10,
+      "total_ns": 12145236,
+      "ns_per_op": 1214523.6,
+      "ops_per_sec": 823.3681091087897
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Div",
+      "iterations": 10,
+      "total_ns": 7105680,
+      "ns_per_op": 710568.0,
+      "ops_per_sec": 1407.3248443498721
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Div_InPlace",
+      "iterations": 10,
+      "total_ns": 7098124,
+      "ns_per_op": 709812.4,
+      "ops_per_sec": 1408.8229509656355
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Mod",
+      "iterations": 10,
+      "total_ns": 19510174,
+      "ns_per_op": 1951017.4,
+      "ops_per_sec": 512.5530915306035
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Mod_InPlace",
+      "iterations": 10,
+      "total_ns": 19508285,
+      "ns_per_op": 1950828.5,
+      "ops_per_sec": 512.6027223817983
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "And",
+      "iterations": 10,
+      "total_ns": 17333,
+      "ns_per_op": 1733.3,
+      "ops_per_sec": 576934.1718109964
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "And_InPlace",
+      "iterations": 10,
+      "total_ns": 16796,
+      "ns_per_op": 1679.6,
+      "ops_per_sec": 595379.8523457967
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Or",
+      "iterations": 10,
+      "total_ns": 7814,
+      "ns_per_op": 781.4,
+      "ops_per_sec": 1279754.2871768621
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Or_InPlace",
+      "iterations": 10,
+      "total_ns": 7648,
+      "ns_per_op": 764.8,
+      "ops_per_sec": 1307531.380753138
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Xor",
+      "iterations": 10,
+      "total_ns": 7833,
+      "ns_per_op": 783.3,
+      "ops_per_sec": 1276650.070215754
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Xor_InPlace",
+      "iterations": 10,
+      "total_ns": 7667,
+      "ns_per_op": 766.7,
+      "ops_per_sec": 1304291.117777488
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Shl",
+      "iterations": 10,
+      "total_ns": 29277,
+      "ns_per_op": 2927.7,
+      "ops_per_sec": 341565.05106397514
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Shl_InPlace",
+      "iterations": 10,
+      "total_ns": 29018,
+      "ns_per_op": 2901.8,
+      "ops_per_sec": 344613.68805568956
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Shr",
+      "iterations": 10,
+      "total_ns": 29370,
+      "ns_per_op": 2937.0,
+      "ops_per_sec": 340483.4865509023
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Shr_InPlace",
+      "iterations": 10,
+      "total_ns": 29130,
+      "ns_per_op": 2913.0,
+      "ops_per_sec": 343288.7058015791
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Neg",
+      "iterations": 10,
+      "total_ns": 4593,
+      "ns_per_op": 459.3,
+      "ops_per_sec": 2177226.213803614
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Not",
+      "iterations": 10,
+      "total_ns": 27685,
+      "ns_per_op": 2768.5,
+      "ops_per_sec": 361206.42947444465
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Cmp",
+      "iterations": 10,
+      "total_ns": 1018,
+      "ns_per_op": 101.8,
+      "ops_per_sec": 9823182.711198429
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "ToString_10",
+      "iterations": 10,
+      "total_ns": 32790647,
+      "ns_per_op": 3279064.7,
+      "ops_per_sec": 304.96501029699107
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "FromString_10",
+      "iterations": 10,
+      "total_ns": 14511284,
+      "ns_per_op": 1451128.4,
+      "ops_per_sec": 689.1188953368978
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "MemPressure",
+      "iterations": 10,
+      "total_ns": 62907,
+      "ns_per_op": 6290.7,
+      "ops_per_sec": 158964.82108509386
+    },
+    {
+      "tier": "large",
+      "bits": 65536,
+      "operation": "Chained_Expr",
+      "iterations": 10,
+      "total_ns": 13539342,
+      "ns_per_op": 1353934.2,
+      "ops_per_sec": 738.588330215752
+    }
+  ]
+}
